@@ -2,7 +2,24 @@
 // Reads the channel's public feed, so a new upload appears within the hour
 // with no rebuild. If YouTube is unreachable the page keeps its built-in list.
 
-const FEED = 'https://www.youtube.com/feeds/videos.xml?channel_id=UCUuAI4QJriGFrEpm1UbCYtA';
+// The channel feed, then the same uploads as a playlist feed if the first is down.
+const FEEDS = [
+  'https://www.youtube.com/feeds/videos.xml?channel_id=UCUuAI4QJriGFrEpm1UbCYtA',
+  'https://www.youtube.com/feeds/videos.xml?playlist_id=UUUuAI4QJriGFrEpm1UbCYtA'
+];
+const HEADERS = { 'User-Agent': 'Mozilla/5.0 (compatible; brandnexus.com video list)', Accept: 'application/atom+xml, application/xml;q=0.9' };
+
+async function readFeed() {
+  const why = [];
+  for (const u of FEEDS) {
+    try {
+      const r = await fetch(u, { headers: HEADERS });
+      if (r.ok) return r.text();
+      why.push(r.status);
+    } catch (err) { why.push(err.message); }
+  }
+  throw new Error('feed failed: ' + why.join(', '));
+}
 
 // Topics are matched from each video's title and description.
 const TOPICS = [
@@ -17,9 +34,7 @@ const pick = (s, re) => { const m = s.match(re); return m ? unxml(m[1].trim()) :
 
 export default async function handler(req, res) {
   try {
-    const r = await fetch(FEED);
-    if (!r.ok) throw new Error('feed http ' + r.status);
-    const xml = await r.text();
+    const xml = await readFeed();
     const videos = xml.split('<entry>').slice(1).map(e => {
       const t = pick(e, /<title>([\s\S]*?)<\/title>/);
       const id = pick(e, /<yt:videoId>([\s\S]*?)<\/yt:videoId>/);
