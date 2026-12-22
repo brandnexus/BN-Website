@@ -5,46 +5,82 @@ import { VIDEOS, CHANNEL } from '../data.js';
 <Base title="Resources" description="Videos on business applications of AI for marketing, sales and service, with new ones every month.">
 <style is:global>
 .lib{padding:clamp(28px,4vw,56px) var(--pad) var(--gap)}
-.new{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--ink);color:var(--ground);min-height:min(46vh,420px)}
-.new div{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.new h2{font-size:clamp(30px,3.6vw,60px)}.new:hover{background:var(--link)}.vid h3{color:var(--link)}.vid:hover{background:#e4dfff}
-.new i{background:var(--violet);display:grid;place-items:center;min-height:150px}
-.play::after{content:"";border:34px solid transparent;border-left:56px solid #fff;margin-left:46px}
+.new{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:var(--ink);color:var(--ground)}
+.new div{padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.new h2{font-size:clamp(28px,3vw,50px)}.new:hover{background:var(--link)}.vid h3{color:var(--link)}.vid:hover{background:#e4dfff}
+.shot{position:relative;display:block;aspect-ratio:16/9;background:var(--violet);overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%)}
+.shot::before{content:"";position:absolute;z-index:1;left:50%;top:50%;transform:translate(-38%,-50%);border:13px solid transparent;border-left:21px solid #fff;border-right:0}
+.shot::after{background:var(--violet)}a:hover>.shot::after{background:var(--ink)}
+.new .shot{height:100%;width:100%}.new .shot::after{width:92px;height:92px}.new .shot::before{border-width:19px 0 19px 31px}
+#player{border:0;padding:0;margin:auto;width:min(1120px,calc(100vw - 32px),calc((100dvh - 170px) * 16 / 9));max-width:none;max-height:none;background:var(--ink);color:var(--ground)}
+#player::backdrop{background:rgba(32,30,29,.82)}
+#player .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 18px}
+#player .bar h2{font-size:18px;font-weight:800;letter-spacing:0;line-height:1.25}
+#player button{flex:none;width:44px;height:44px;border:0;background:var(--ground);color:var(--ink);font:800 26px/1 var(--font);cursor:pointer}#player button:hover{background:var(--violet);color:#fff}
+#player .frame{aspect-ratio:16/9;background:#000}#player iframe{display:block;width:100%;height:100%;border:0}
+@media(max-width:620px){#player{width:100vw}}
 .find{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;margin:clamp(36px,5vw,64px) 0 10px;border-bottom:2px solid var(--ink);padding-bottom:14px}
 .find fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}
 .find button{background:none;border:0;color:var(--soft);font:700 18px var(--font);height:44px;padding:0 14px;cursor:pointer}
 .find button:hover{color:var(--link);background:#e4dfff}.find button[aria-pressed=true]{color:var(--ground);background:var(--ink)}
 .find input{font:inherit;height:48px;width:min(100%,300px);border:2px solid var(--ink);background:#fff;color:var(--ink);padding:0 14px;border-radius:0}
 .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px)}
-.vid{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:170px;border-bottom:1px solid var(--line);padding:22px 14px;margin:0 -14px}
+.vid{display:flex;flex-direction:column;gap:16px;border-bottom:1px solid var(--line);padding:22px 14px;margin:0 -14px}
 .meta{font-size:16px;color:var(--soft)}.new .meta{color:#d7d3d3}
 .foot{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:30px}
-@media(max-width:900px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.vids,.new{grid-template-columns:1fr}.vid{min-height:0}.find input{width:100%}.new i{order:-1}}
+@media(max-width:900px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.vids,.new{grid-template-columns:1fr}.find input{width:100%}.new .shot{order:-1;aspect-ratio:16/9;min-height:0}}
 </style>
 <section class="top"><h1>Resources</h1><p class="big">Videos on business applications of AI, with new ones every month.</p></section>
-<section class="lib"><a class="new" id="new" target="_blank" rel="noopener" href={VIDEOS[0].url}><div><span class="meta">Newest</span><h2>{VIDEOS[0].t}</h2><span class="meta">{VIDEOS[0].in.join(', ')}</span></div><i class="play" aria-hidden="true"></i></a>
+<section class="lib"><a class="new" id="new" target="_blank" rel="noopener" href={VIDEOS[0].url}><div><span class="meta">Newest</span><h2>{VIDEOS[0].t}</h2><span class="meta">{VIDEOS[0].in.join(', ')}</span></div><span class="shot"></span></a>
 <div class="find"><fieldset id="topics"><legend hidden>Topics</legend></fieldset><input id="q" type="search" placeholder="Search videos" aria-label="Search videos"></div>
 <p class="meta" id="count" role="status"></p><div class="vids" id="vids"></div>
 <div class="foot"><button class="btn" id="showmore" type="button" hidden>Show more</button><a class="more" href={CHANNEL} target="_blank" rel="noopener">Subscribe on YouTube</a></div></section>
+<dialog id="player" aria-labelledby="ptitle"><div class="bar"><h2 id="ptitle"></h2><button type="button" id="pclose" aria-label="Close video">&times;</button></div><div class="frame" id="frame"></div></dialog>
 <section class="end"><h2>Want this in your business?</h2><a class="btn" href="/what-we-do">See what we do</a></section>
 <script is:inline define:vars={{ FALLBACK: VIDEOS }}>
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const TOPICS = ['All', 'Marketing', 'Sales', 'Service', 'AI tools'];
 const when = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
 const line = v => [v.len ? v.len + ' minutes' : '', when(v.date), v.in.join(', ')].filter(Boolean).join('. ');
+const vid = v => (/[?&]v=([\w-]{11})/.exec(v.url) || [])[1] || '';
+const shot = v => `<span class="shot"><img src="/api/thumb?id=${vid(v)}" alt="" loading="lazy" onerror="this.remove()"></span>`;
 let list = FALLBACK, topic = 'All', shown = 12;
 $('topics').innerHTML += TOPICS.map(t => `<button type="button" aria-pressed="${t === 'All'}">${t}</button>`).join('');
 const paint = () => {
   const q = $('q').value.trim().toLowerCase(), [n] = list, hit = list.filter(v => (topic === 'All' || v.in.includes(topic)) && v.t.toLowerCase().includes(q));
-  $('new').href = n.url; $('new').innerHTML = `<div><span class="meta">Newest</span><h2>${esc(n.t)}</h2><span class="meta">${esc(line(n))}</span></div><i class="play" aria-hidden="true"></i>`;
+  $('new').href = n.url; $('new').dataset.v = vid(n); $('new').innerHTML = `<div><span class="meta">Newest</span><h2>${esc(n.t)}</h2><span class="meta">${esc(line(n))}</span></div>${shot(n)}`;
   $('count').textContent = hit.length ? `${hit.length} ${hit.length === 1 ? 'video' : 'videos'}` : 'No videos match. Try another word or topic.';
-  $('vids').innerHTML = hit.slice(0, shown).map(v => `<a class="vid" href="${esc(v.url)}" target="_blank" rel="noopener"><h3>${esc(v.t)}</h3><span class="meta">${esc(line(v))}</span></a>`).join('');
+  $('vids').innerHTML = hit.slice(0, shown).map(v => `<a class="vid" href="${esc(v.url)}" data-v="${vid(v)}" target="_blank" rel="noopener">${shot(v)}<h3>${esc(v.t)}</h3><span class="meta">${esc(line(v))}</span></a>`).join('');
   $('showmore').hidden = hit.length <= shown;
 };
 $('topics').addEventListener('click', e => { if (e.target.tagName !== 'BUTTON') return; topic = e.target.textContent; shown = 12; $('topics').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e.target)); paint(); });
 $('q').addEventListener('input', () => { shown = 12; paint(); });
 $('showmore').addEventListener('click', () => { shown += 12; paint(); });
-paint();
-fetch('/api/videos').then(r => r.ok ? r.json() : null).then(j => { if (j && j.videos && j.videos.length) { list = j.videos; paint(); } }).catch(() => {});
+/* The player opens on this page. The address gets ?v=, so a video can be shared and Back closes it. */
+const box = $('player'), wanted = () => new URLSearchParams(location.search).get('v');
+let from = null;
+const show = (v, play) => {
+  $('ptitle').textContent = v.t;
+  $('frame').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid(v)}?rel=0&playsinline=1${play ? '&autoplay=1' : ''}" title="${esc(v.t)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  if (!box.open) box.showModal();
+  $('pclose').focus();
+};
+const hide = () => { $('frame').innerHTML = ''; if (box.open) box.close(); const back = from && (document.querySelector(from)); if (back) back.focus(); from = null; };
+const leave = () => { if (history.state && history.state.player) history.back(); else { history.replaceState(null, '', location.pathname); hide(); } };
+const sync = () => { const v = list.find(x => vid(x) === wanted()); if (v) { if (!box.open) show(v, false); } else if (box.open) hide(); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-v]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  const v = list.find(x => vid(x) === a.dataset.v); if (!v || !box.showModal) return;
+  e.preventDefault(); from = a.id ? '#' + a.id : `.vid[data-v="${a.dataset.v}"]`;
+  history.pushState({ player: true }, '', '?v=' + a.dataset.v); show(v, true);
+});
+$('pclose').addEventListener('click', leave);
+box.addEventListener('cancel', e => { e.preventDefault(); leave(); });
+box.addEventListener('click', e => { if (e.target === box) leave(); });
+addEventListener('popstate', sync);
+paint(); sync();
+fetch('/api/videos').then(r => r.ok ? r.json() : null).then(j => { if (j && j.videos && j.videos.length) { list = j.videos; paint(); sync(); } }).catch(() => {});
 </script>
 </Base>

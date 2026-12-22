@@ -8,7 +8,8 @@ src/data.js       offers, stages, case studies, fallback videos (change words he
 src/layouts/      shared header, footer, menu, global styles
 public/           tower images, logo, OG image, robots.txt, sitemap.xml
 api/contact.js    form handler: honeypot, timing, Turnstile (fails closed), Resend
-api/videos.js     YouTube channel feed for Resources, cached one hour
+api/videos.js     long-form videos for Resources, cached one hour
+api/thumb.js      video thumbnails served from our own address
 vercel.json       framework astro, output dist, security headers
 ```
 

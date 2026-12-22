@@ -2,7 +2,7 @@
 import '@fontsource-variable/archivo';
 const { title, description } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const NAV = [['/what-we-do', 'What we do'], ['/how-we-work', 'How we work'], ['/case-studies', 'Case studies'], ['/resources', 'Resources']];
+const NAV = [['/', 'Home'], ['/what-we-do', 'What we do'], ['/how-we-work', 'How we work'], ['/case-studies', 'Case studies'], ['/resources', 'Resources']];
 const full = path === '/' ? 'Brand Nexus AI: AI transformation consultancy' : `${title} | Brand Nexus AI`;
 const canonical = new URL(path, 'https://brandnexus.com').href.replace(/\/$/, path === '/' ? '/' : '');
 ---
@@ -50,7 +50,8 @@ nav a{font-weight:700;font-size:16px;padding:12px 0;white-space:nowrap}
 nav a:hover,nav a[aria-current]{color:var(--link)}
 header .btn{font-size:16px;padding:11px 18px;white-space:nowrap}
 #menu{display:none;background:none;border:2px solid var(--ink);color:var(--ink);font:800 16px var(--font);height:44px;padding:0 14px;cursor:pointer}
-@media(max-width:819px){:root{--top:64px}#menu{display:block}header{gap:8px}header img{height:23px}header .btn{padding:11px 13px}
+@media(max-width:819px){:root{--top:64px}}
+@media(max-width:899px){#menu{display:block}header{gap:8px}header img{height:23px}header .btn{padding:11px 13px}
 nav{display:none;position:absolute;left:0;right:0;top:calc(100% + 2px);background:var(--ground);border-bottom:2px solid var(--ink);flex-direction:column;gap:0;padding:6px var(--pad) 14px}nav.open{display:flex}nav a{font-size:21px;padding:14px 0;border-bottom:1px solid var(--line)}}
 .top{padding:clamp(44px,6vw,96px) var(--pad) 0}.top .big{margin-top:20px;max-width:40ch}
 .band{padding:var(--gap) var(--pad)}
@@ -60,10 +61,11 @@ nav{display:none;position:absolute;left:0;right:0;top:calc(100% + 2px);backgroun
 .end .btn:hover{background:var(--violet);border-color:var(--violet);color:#fff}
 .end p{margin-top:14px;color:#d7d3d3}
 .rows{padding:clamp(40px,6vw,90px) var(--pad) var(--gap);display:grid;gap:clamp(56px,8vw,120px)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:center}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:start}
 .row img{height:clamp(380px,46vw,640px);width:auto;display:block;justify-self:center}.row:nth-child(even) img{order:2}
-.row h2{margin-bottom:16px}.row .big{margin-bottom:14px}
-@media(max-width:760px){.row{grid-template-columns:1fr}.row:nth-child(even) img{order:0}.row img{justify-self:start;height:360px}}
+.what{max-width:52ch}.gets{font-size:18px;letter-spacing:0;margin-top:24px}.get{margin:6px 0 24px;max-width:44ch}.get li{padding:9px 0;border-bottom:1px solid var(--line)}
+.row{scroll-margin-top:calc(var(--top) + 24px)}.row h2{margin-bottom:16px}.row .big{margin-bottom:14px}
+@media(max-width:760px){.row{grid-template-columns:1fr}.row:nth-child(even) img{order:0}.row img{justify-self:start;height:200px}}
 footer{background:var(--ink);color:var(--ground);border-top:1px solid #605d5d;display:flex;flex-wrap:wrap;gap:4px 28px;padding:26px var(--pad);font-size:16px}footer a{padding:10px 0}footer a:hover{color:#a795ff}footer span{margin-left:auto;padding:10px 0;color:#d7d3d3}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>

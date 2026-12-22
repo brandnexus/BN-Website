@@ -1,20 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CASES, MORE } from '../data.js';
+import CaseCard from '../components/CaseCard.astro';
+import { CASES } from '../data.js';
 ---
 <Base title="Case studies" description="Seven AI results across pharma, insurance, consumer goods, healthcare, law and advertising, including $174M more revenue in six months.">
 <style is:global>
-.case{padding:clamp(48px,7vw,110px) var(--pad);border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px clamp(24px,5vw,90px)}
-.case strong{font-size:clamp(64px,10vw,170px);font-weight:900;letter-spacing:-.055em;line-height:.88}
-.case dl{margin:0;display:grid;gap:18px}.case dt{font-weight:800}.case dd{margin:2px 0 0;max-width:44ch}
-.case h2{font-size:clamp(26px,2.6vw,42px);margin-top:14px;letter-spacing:-.025em}
-.moregrid{border-top:2px solid var(--ink);padding:clamp(48px,7vw,110px) var(--pad) var(--gap)}
-.moregrid>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6vw,90px) clamp(24px,5vw,90px);margin-top:clamp(32px,4vw,60px)}
-.moregrid strong{font-size:clamp(64px,8vw,130px);font-weight:900;letter-spacing:-.055em;line-height:.88}.moregrid h3{margin:10px 0}.moregrid p{max-width:44ch}
-@media(max-width:760px){.case,.moregrid>div{grid-template-columns:1fr}}
+.ask{grid-column:span 2;background:var(--ink);color:var(--ground);padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:32px}
+.ask h2{font-size:clamp(32px,4vw,64px);max-width:12ch}
+.ask .btn{background:var(--ground);border-color:var(--ground);color:var(--ink)}.ask .btn:hover{background:var(--violet);border-color:var(--violet);color:#fff}
+@media(max-width:1000px){.ask{grid-column:auto}}
 </style>
-<section class="top" style="padding-bottom:clamp(40px,6vw,90px)"><h1>Case studies</h1><p class="big">Seven results across pharma, insurance, consumer goods, healthcare, law and advertising. We keep client names private.</p></section>
-{CASES.map(([n, u, who, before, did, after]) => <article class="case"><div><strong>{n}</strong><h2>{u}</h2></div><dl><div><dt>Who</dt><dd>{who}</dd></div><div><dt>Before</dt><dd>{before}</dd></div><div><dt>What changed</dt><dd>{did}</dd></div><div><dt>After</dt><dd>{after}</dd></div></dl></article>)}
-<section class="moregrid"><h2>More results</h2><div>{MORE.map(([n, u, who, did]) => <article><strong>{n}</strong><h3>{u}</h3><p><b>{who}.</b> {did}</p></article>)}</div></section>
-<section class="end"><h2>What would this look like for you?</h2><a class="btn" href="/talk-to-us">Talk to us</a></section>
+<section class="top"><h1>Case studies</h1><p class="big">Seven results across six industries. We keep client names private.</p></section>
+<section class="cards" style="padding:clamp(36px,5vw,72px) var(--pad) var(--gap)">
+{CASES.map(c => <CaseCard item={c} />)}
+<div class="ask"><h2>What would this look like for you?</h2><a class="btn" href="/talk-to-us">Talk to us</a></div>
+</section>
 </Base>

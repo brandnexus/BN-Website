@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import { OFFERS } from '../data.js';
 ---
 <Base title="Talk to us" description="Bring one AI decision. We talk through it and what it would take to settle it.">
-<script slot="head" is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script slot="head" is:inline>window.tsFailed = false; window.tsError = () => { window.tsFailed = true; return true; }; window.tsOk = () => { window.tsFailed = false; const m = document.getElementById('msg'); if (m) m.textContent = ''; };</script>
+<script slot="head" is:inline onerror="tsError()" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style is:global>
 .talk{padding:clamp(36px,5vw,80px) var(--pad) var(--gap);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(24px,6vw,100px)}
 .talk form{display:grid;gap:20px;max-width:560px}.talk label{font-weight:800;display:grid;gap:6px}.talk label small{font-weight:500;font-size:16px;color:var(--soft)}
@@ -20,7 +21,7 @@ import { OFFERS } from '../data.js';
 <label for="f-mail">Work email<input id="f-mail" name="email" type="email" autocomplete="email" required maxlength="200"></label>
 <label for="f-why"><span>What kind of help? <small>Optional</small></span><select id="f-why" name="help"><option>Not sure yet</option>{OFFERS.map(o => <option>{o[1]}</option>)}</select></label>
 <div class="hp" aria-hidden="true"><label for="f-hp">Leave this blank</label><input id="f-hp" name="website" tabindex="-1" autocomplete="off"></div>
-<div class="cf-turnstile" data-sitekey="0x4AAAAAAEkY2tqkmHkTm2x_" data-theme="light" data-size="flexible"></div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAEkY2tqkmHkTm2x_" data-theme="light" data-size="flexible" data-callback="tsOk" data-error-callback="tsError"></div>
 <button class="btn" id="send">Send message</button>
 <p class="msg" id="msg" role="status"></p>
 <p class="hint">We read every message and reply by email.</p></form>
@@ -34,7 +35,8 @@ f.addEventListener('submit', e => {
   e.preventDefault();
   const d = {}; new FormData(f).forEach((v, k) => { d[k] = String(v).trim(); });
   if (!d.goal || !d.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { say('Please add your question, your name and a valid work email.', true); return; }
-  if (!d['cf-turnstile-response']) { say('The human check is still running. Wait a moment, then send again.', true); return; }
+  if (!d['cf-turnstile-response'] && window.tsFailed) { say('We couldn\'t complete the security check. Please reload the page, or email contact@brandnexus.com.', true); return; }
+  if (!d['cf-turnstile-response']) { say('The security check is still running. Wait a moment, then send again.', true); return; }
   d.elapsed = Date.now() - loadedAt; btn.disabled = true; say('Sending.');
   fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
     .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok, j })))

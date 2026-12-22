@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { OFFERS, IMG } from '../data.js';
+import CaseCard from '../components/CaseCard.astro';
+import { OFFERS, CASES, IMG } from '../data.js';
 ---
 <Base title="Home" description="Brand Nexus AI helps companies create value with AI. Your people lead the work with AI agents beside them, and your company learns from every job. Trusted by 40+ Fortune 500 enterprises.">
 <link slot="head" rel="preload" as="image" href="/tower-run.webp">
@@ -52,8 +53,8 @@ import { OFFERS, IMG } from '../data.js';
 @media(max-width:1000px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.offers{gap:36px 20px}.offers p{font-size:16px}.offers h3{font-size:20px}.offers img{height:240px;margin-bottom:12px}}
 .proof{background:var(--violet);color:#fff;padding:var(--gap) var(--pad)}
-.proof strong{display:block;font-size:clamp(76px,17vw,290px);font-weight:900;letter-spacing:-.06em;line-height:.84;margin-left:-.03em}
-.proof h2{margin-top:clamp(20px,3vw,40px)}.proof .big{margin:18px 0 14px;max-width:44ch}
+.proof .cards{margin:clamp(28px,4vw,56px) 0 28px}.proof .card{border-color:#fff}
+@media(max-width:640px){.proof .story{display:none}}
 .proof .more{background:#fff}.proof .more:hover{background:var(--ink)}.steps button:hover{color:var(--link)}
 </style>
 <div class="stage">
@@ -62,7 +63,7 @@ import { OFFERS, IMG } from '../data.js';
 <p class="big">Your people lead the work with AI agents beside them, and your company learns from every job.</p>
 <div class="act"><a class="btn" href="/talk-to-us">Talk to us</a><a class="more" href="/what-we-do">See what we do</a></div>
 <p class="hint">Bring one AI decision.</p>
-<p class="cred">Trusted by 40+ Fortune&nbsp;500 enterprises <span>and ambitious companies of every size.</span></p></section>
+<p class="cred"><span>Trusted by ambitious companies of every size,</span> including 40+ Fortune&nbsp;500 enterprises.</p></section>
 <div class="model"><div class="tower" id="tower"><img src="/tower-run.webp" class="on" data-s="run" alt="A white tower in four parts. It starts with shared knowledge at the bottom, then your people, then AI agents, with value on top. A line runs from the top back down to the bottom."><img src="/tower-crawl.webp" data-s="crawl" alt=""><img src="/tower-walk.webp" data-s="walk" alt=""><svg viewBox="0 0 640 1150" aria-hidden="true"><mask id="seen" maskUnits="userSpaceOnUse" x="-50" y="0" width="740" height="1150"><path pathLength="1000" stroke="#fff" stroke-width="60" style="stroke-linecap:butt"/></mask><g class="lit" mask="url(#seen)"><path pathLength="1000" stroke="#5a3cff" stroke-opacity="0.1" stroke-width="30" stroke-dasharray="120 2000" style="--g:0px"/><path pathLength="1000" stroke="#5a3cff" stroke-opacity="0.2" stroke-width="20" stroke-dasharray="96 2000" style="--g:12px"/><path pathLength="1000" stroke="#6f55ff" stroke-opacity="0.55" stroke-width="12" stroke-dasharray="72 2000" style="--g:24px"/><path pathLength="1000" stroke="#a795ff" stroke-opacity="1" stroke-width="7" stroke-dasharray="46 2000" style="--g:37px"/><path pathLength="1000" stroke="#ffffff" stroke-opacity="1" stroke-width="4" stroke-dasharray="26 2000" style="--g:47px"/></g></svg><span>Shared knowledge learns</span><span>Your people lead and decide</span><span>AI agents work beside them</span><span>Value grows</span><button id="hold" type="button" aria-pressed="false" aria-label="Pause motion"></button></div></div>
 <section class="grow" id="grow"><div><h2>Start small. Then grow.</h2>
 <ol class="steps">
@@ -73,7 +74,7 @@ import { OFFERS, IMG } from '../data.js';
 <section class="learn" id="learn"><h2>Your company learns from every job.</h2><p class="big">Each lesson goes back into shared knowledge, so the next job starts further ahead.</p></section>
 </div>
 <section class="band"><h2>What we can do for you</h2><div class="offers">{OFFERS.map(([k, n, d]) => <a href={`/what-we-do#${k}`}><img src={IMG[k]} alt="" loading="lazy" width="400" height="719"><h3>{n}</h3><p>{d}</p></a>)}</div></section>
-<section class="proof"><strong>$174M</strong><h2>more revenue in six months</h2><p class="big">A pharmaceutical company used AI to find patients unlikely to fill their prescriptions, and guided them through it.</p><a class="more" href="/case-studies">See all seven case studies</a></section>
+<section class="proof"><h2>What our clients achieved</h2><div class="cards">{CASES.slice(0, 3).map(c => <CaseCard item={c} link />)}</div><a class="more" href="/case-studies">See other case studies</a></section>
 <section class="end"><h2>Which AI decision is in front of you?</h2><a class="btn" href="/talk-to-us">Talk to us</a><p>We talk through that one decision and what it would take to settle it.</p></section>
 <script is:inline>
 {
