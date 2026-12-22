@@ -75,9 +75,10 @@ export default async function handler(req, res) {
   const company = clean(body.company, 160);
   const email = clean(body.email, 200);
   const goal = cleanMultiline(body.goal, 4000);
+  const help = clean(body.help, 80);
 
-  if (!name || !company || !email) {
-    return res.status(400).json({ error: 'Name, company and email are required.' });
+  if (!name || !email || !goal) {
+    return res.status(400).json({ error: 'Your question, name and email are required.' });
   }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return res.status(400).json({ error: 'That email address does not look right.' });
@@ -136,10 +137,11 @@ export default async function handler(req, res) {
     'New enquiry from brandnexus.com',
     '',
     'Name:    ' + name,
-    'Company: ' + company,
+    'Company: ' + (company || '(not given)'),
+    'Help:    ' + (help || '(not given)'),
     'Email:   ' + email,
     '',
-    'What are you trying to accomplish this year?',
+    'What are you deciding?',
     goal || '(left blank)',
     '',
     'Received: ' + new Date().toISOString()
@@ -156,7 +158,7 @@ export default async function handler(req, res) {
         from: FROM,
         to: [TO],
         reply_to: email,
-        subject: 'Website enquiry: ' + company,
+        subject: 'Website enquiry: ' + (company || name),
         text: text
       })
     });

@@ -1,7 +1,27 @@
 {
   "name": "brandnexus-site",
   "private": true,
-  "version": "1.0.0",
-  "description": "brandnexus.com, static page with one serverless contact handler",
-  "engines": { "node": "22.x" }
+  "version": "2.0.0",
+  "description": "brandnexus.com, Astro static site with serverless contact and video handlers",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brandnexus/bn-website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/brandnexus/bn-website/issues"
+  },
+  "homepage": "https://github.com/brandnexus/bn-website#readme",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "astro": "^7.5.3"
+  },
+  "type": "module"
 }

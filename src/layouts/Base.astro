@@ -1,0 +1,87 @@
+---
+import '@fontsource-variable/archivo';
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const NAV = [['/what-we-do', 'What we do'], ['/how-we-work', 'How we work'], ['/case-studies', 'Case studies'], ['/resources', 'Resources']];
+const full = path === '/' ? 'Brand Nexus AI: AI transformation consultancy' : `${title} | Brand Nexus AI`;
+const canonical = new URL(path, 'https://brandnexus.com').href.replace(/\/$/, path === '/' ? '/' : '');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<link rel="icon" href="/mark.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brand Nexus AI">
+<meta property="og:title" content={full}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content="https://brandnexus.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<slot name="head" />
+<style is:global>
+/* Brand kit v1.2: violet = people, teal = AI agents, amber = shared knowledge, ink = value and everything else, Archivo, square corners */
+:root{color-scheme:light;--ground:#f3f2f2;--ink:#201e1d;--soft:#444141;--line:#bdb7b7;--violet:#5a3cff;--teal:#008892;--link:#3f22cc;--pad:clamp(20px,5vw,80px);--top:72px;--gap:clamp(72px,11vw,170px);--font:'Archivo Variable',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--top)}
+body{margin:0;background:var(--ground);color:var(--ink);font:18px/1.45 var(--font);overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:900;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(40px,min(5.2vw,8.8svh),86px)}h2{font-size:clamp(34px,4.4vw,72px)}
+h3{font-size:clamp(23px,2vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+p{text-wrap:pretty}a{color:inherit;text-decoration:none}
+.big{font-size:clamp(19px,1.7vw,25px);line-height:1.38;max-width:32ch}
+.btn{display:inline-block;background:var(--ink);border:2px solid var(--ink);color:var(--ground);font:800 18px/1.2 var(--font);text-decoration:none;padding:15px 26px;cursor:pointer}
+a,.btn,button{transition:color .15s,background-color .15s,border-color .15s}
+.btn:hover{background:var(--violet);border-color:var(--violet);color:#fff}
+.more{display:inline-block;font-weight:800;color:var(--link);background:#e4dfff;padding:12px 18px}.more:hover{background:var(--violet);color:#fff}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.skip{position:fixed;left:8px;top:-60px;z-index:20;background:var(--violet);color:#fff;padding:12px 16px}.skip:focus{top:8px}
+[hidden]{display:none!important}
+.hint{font-size:16px;color:var(--soft);margin-top:8px}
+header{position:sticky;top:0;z-index:9;background:var(--ground);border-bottom:2px solid var(--ink);height:var(--top);display:flex;align-items:center;gap:clamp(16px,2.4vw,34px);padding:0 var(--pad)}
+header .logo{margin-right:auto;display:flex}header img{height:30px;width:auto;display:block}
+nav{display:flex;gap:clamp(16px,2.4vw,34px)}
+nav a{font-weight:700;font-size:16px;padding:12px 0;white-space:nowrap}
+nav a:hover,nav a[aria-current]{color:var(--link)}
+header .btn{font-size:16px;padding:11px 18px;white-space:nowrap}
+#menu{display:none;background:none;border:2px solid var(--ink);color:var(--ink);font:800 16px var(--font);height:44px;padding:0 14px;cursor:pointer}
+@media(max-width:819px){:root{--top:64px}#menu{display:block}header{gap:8px}header img{height:23px}header .btn{padding:11px 13px}
+nav{display:none;position:absolute;left:0;right:0;top:calc(100% + 2px);background:var(--ground);border-bottom:2px solid var(--ink);flex-direction:column;gap:0;padding:6px var(--pad) 14px}nav.open{display:flex}nav a{font-size:21px;padding:14px 0;border-bottom:1px solid var(--line)}}
+.top{padding:clamp(44px,6vw,96px) var(--pad) 0}.top .big{margin-top:20px;max-width:40ch}
+.band{padding:var(--gap) var(--pad)}
+.end{background:var(--ink);color:var(--ground);padding:var(--gap) var(--pad)}
+.end h2{font-size:clamp(40px,6vw,100px);max-width:14ch}
+.end .btn{background:var(--ground);border-color:var(--ground);color:var(--ink);font-size:21px;margin-top:34px}
+.end .btn:hover{background:var(--violet);border-color:var(--violet);color:#fff}
+.end p{margin-top:14px;color:#d7d3d3}
+.rows{padding:clamp(40px,6vw,90px) var(--pad) var(--gap);display:grid;gap:clamp(56px,8vw,120px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:center}
+.row img{height:clamp(380px,46vw,640px);width:auto;display:block;justify-self:center}.row:nth-child(even) img{order:2}
+.row h2{margin-bottom:16px}.row .big{margin-bottom:14px}
+@media(max-width:760px){.row{grid-template-columns:1fr}.row:nth-child(even) img{order:0}.row img{justify-self:start;height:360px}}
+footer{background:var(--ink);color:var(--ground);border-top:1px solid #605d5d;display:flex;flex-wrap:wrap;gap:4px 28px;padding:26px var(--pad);font-size:16px}footer a{padding:10px 0}footer a:hover{color:#a795ff}footer span{margin-left:auto;padding:10px 0;color:#d7d3d3}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="logo" href="/" aria-label="Brand Nexus AI, home"><img src="/lockup.png" alt="Brand Nexus AI" width="140" height="30"></a>
+<nav id="nav" aria-label="Main">{NAV.map(([h, n]) => <a href={h} aria-current={path === h ? 'page' : undefined}>{n}</a>)}</nav>
+<a class="btn" href="/talk-to-us">Talk to us</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main id="main" tabindex="-1" style="outline:0"><slot /></main>
+<footer>{NAV.map(([h, n]) => <a href={h}>{n}</a>)}<a href="/talk-to-us">Talk to us</a><a href="/privacy">Privacy</a><span>Brand Nexus AI</span></footer>
+<script is:inline>
+{const m=document.getElementById('menu'),n=document.getElementById('nav'),shut=()=>{n.classList.remove('open');m.setAttribute('aria-expanded','false')};
+m.addEventListener('click',()=>m.setAttribute('aria-expanded',n.classList.toggle('open')));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){shut();m.focus()}});}
+</script>
+</body>
+</html>
