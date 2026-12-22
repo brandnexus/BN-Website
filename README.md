@@ -16,5 +16,5 @@ vercel.json       framework astro, output dist, security headers
 
 Local: `npm install`, then `npm run dev`. The two handlers only run on Vercel.
 
-Environment variables (Production and Preview): `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`.
+Environment variables (Production and Preview): `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, and `YOUTUBE_API_KEY` for Resources.
 Resend sends from `send.brandnexus.com`. Never add a second SPF record to the apex.
