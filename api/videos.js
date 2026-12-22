@@ -1,27 +1,13 @@
-// Latest videos from the Brand Nexus YouTube channel, for the Resources page.
-// Uses the YouTube Data API when YOUTUBE_API_KEY is set in Vercel, and the
-// free public feed otherwise.
-// Reads the channel's public feed, so a new upload appears within the hour
-// with no rebuild. If YouTube is unreachable the page keeps its built-in list.
+// Videos for the Resources page, from the Brand Nexus YouTube channel.
+// Needs YOUTUBE_API_KEY in Vercel. Shows only the long-form series that
+// started December 15, 2026: Shorts (3 minutes or less) and older uploads stay
+// off the site. A new upload appears within the hour, with no rebuild.
+// If anything fails, the page keeps its built-in list.
 
-// The channel feed, then the same uploads as a playlist feed if the first is down.
-const FEEDS = [
-  'https://www.youtube.com/feeds/videos.xml?channel_id=UCUuAI4QJriGFrEpm1UbCYtA',
-  'https://www.youtube.com/feeds/videos.xml?playlist_id=UUUuAI4QJriGFrEpm1UbCYtA'
-];
-const HEADERS = { 'User-Agent': 'Mozilla/5.0 (compatible; brandnexus.com video list)', Accept: 'application/atom+xml, application/xml;q=0.9' };
-
-async function readFeed() {
-  const why = [];
-  for (const u of FEEDS) {
-    try {
-      const r = await fetch(u, { headers: HEADERS });
-      if (r.ok) return r.text();
-      why.push(r.status);
-    } catch (err) { why.push(err.message); }
-  }
-  throw new Error('feed failed: ' + why.join(', '));
-}
+const UPLOADS = 'UUUuAI4QJriGFrEpm1UbCYtA';
+const SINCE = '2026-12-15T00:00:00Z';
+const MIN_SECONDS = 181;
+const API = 'https://www.googleapis.com/youtube/v3/';
 
 // Topics are matched from each video's title and description.
 const TOPICS = [
@@ -31,46 +17,41 @@ const TOPICS = [
   ['AI tools', /chatgpt|gemini|claude|copilot|\bgpt|cowork|\bagents?\b/i]
 ];
 
-const unxml = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-const pick = (s, re) => { const m = s.match(re); return m ? unxml(m[1].trim()) : ''; };
+const seconds = iso => { const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso || ''); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; };
+const clock = s => (s >= 3600 ? Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') : Math.floor(s / 60)) + ':' + String(s % 60).padStart(2, '0');
 
-const UPLOADS = 'UUUuAI4QJriGFrEpm1UbCYtA';
-
-async function readApi(key) {
-  const u = 'https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=' + UPLOADS + '&key=' + encodeURIComponent(key);
-  const r = await fetch(u);
+async function get(path, key) {
+  const r = await fetch(API + path + '&key=' + encodeURIComponent(key));
   if (!r.ok) throw new Error('youtube api http ' + r.status);
-  const j = await r.json();
-  return (j.items || []).map(i => i.snippet).filter(s => s && s.resourceId && s.title !== 'Private video' && s.title !== 'Deleted video').map(s => ({
-    t: s.title,
-    url: 'https://www.youtube.com/watch?v=' + s.resourceId.videoId,
-    date: s.publishedAt,
-    in: TOPICS.filter(([, re]) => re.test(s.title + ' ' + (s.description || ''))).map(([n]) => n)
-  })).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  return r.json();
 }
 
 export default async function handler(req, res) {
+  const key = process.env.YOUTUBE_API_KEY;
   try {
-    if (process.env.YOUTUBE_API_KEY) {
-      const videos = await readApi(process.env.YOUTUBE_API_KEY);
-      if (!videos.length) throw new Error('youtube api returned no videos');
-      res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
-      return res.status(200).json({ videos });
-    }
-    const xml = await readFeed();
-    const videos = xml.split('<entry>').slice(1).map(e => {
-      const t = pick(e, /<title>([\s\S]*?)<\/title>/);
-      const id = pick(e, /<yt:videoId>([\s\S]*?)<\/yt:videoId>/);
-      const about = pick(e, /<media:description>([\s\S]*?)<\/media:description>/);
-      const tags = TOPICS.filter(([, re]) => re.test(t + ' ' + about)).map(([n]) => n);
-      return { t, url: 'https://www.youtube.com/watch?v=' + id, date: pick(e, /<published>([\s\S]*?)<\/published>/), in: tags };
-    }).filter(v => v.t && !v.url.endsWith('='));
-    if (!videos.length) throw new Error('feed empty');
+    if (!key) throw new Error('YOUTUBE_API_KEY is not set');
+    const list = await get('playlistItems?part=snippet&maxResults=50&playlistId=' + UPLOADS, key);
+    const recent = (list.items || []).map(i => i.snippet).filter(s => s && s.resourceId && s.publishedAt >= SINCE);
+    if (!recent.length) throw new Error('no videos since ' + SINCE);
+    const ids = recent.map(s => s.resourceId.videoId);
+    const details = await get('videos?part=contentDetails,status&id=' + ids.join(','), key);
+    const meta = Object.fromEntries((details.items || []).map(v => [v.id, v]));
+    const videos = recent.filter(s => {
+      const v = meta[s.resourceId.videoId];
+      return v && v.status && v.status.privacyStatus === 'public' && seconds(v.contentDetails.duration) >= MIN_SECONDS;
+    }).map(s => ({
+      t: s.title,
+      url: 'https://www.youtube.com/watch?v=' + s.resourceId.videoId,
+      date: s.publishedAt,
+      len: clock(seconds(meta[s.resourceId.videoId].contentDetails.duration)),
+      in: TOPICS.filter(([, re]) => re.test(s.title + ' ' + (s.description || ''))).map(([n]) => n)
+    })).sort((a, b) => b.date.localeCompare(a.date));
+    if (!videos.length) throw new Error('no long-form videos since ' + SINCE);
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
     return res.status(200).json({ videos });
   } catch (err) {
-    console.error('videos feed failed', err);
+    console.error('videos failed', err.message);
     res.setHeader('Cache-Control', 'no-store');
-    return res.status(502).json({ error: 'feed unavailable' });
+    return res.status(502).json({ error: 'videos unavailable' });
   }
 }

@@ -33,8 +33,8 @@ export const MORE = [
 
 // Shown until the live channel feed loads, and if it ever fails.
 export const VIDEOS = [
-  { t: 'ChatGPT Dots vs Gemini Minis vs Claude Duet for Marketing', url: 'https://www.youtube.com/watch?v=1TgqjKkbns4', in: ['Marketing', 'AI tools'] },
-  { t: '6 Ways GPT-6.3 Astra Helps Marketing, Sales & Service', url: 'https://www.youtube.com/watch?v=HwNOwnlkILY', in: ['Marketing', 'Sales', 'Service'] }
+  { t: 'ChatGPT Dots vs Gemini Minis vs Claude Duet for Marketing', len: '10:51', date: '2026-12-18T04:56:44Z', url: 'https://www.youtube.com/watch?v=1TgqjKkbns4', in: ['Marketing', 'AI tools'] },
+  { t: '6 Ways GPT-6.3 Astra Helps Marketing, Sales & Service', len: '8:36', date: '2026-12-15T15:30:27Z', url: 'https://www.youtube.com/watch?v=HwNOwnlkILY', in: ['Marketing', 'Sales', 'Service'] }
 ];
 
 export const CHANNEL = 'https://www.youtube.com/@BrandNexus';
