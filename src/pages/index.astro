@@ -7,9 +7,9 @@ import Photo from '../components/Photo.astro';
 import { FOUR, OFFERS, STAGES, CASES } from '../data.js';
 import { STAGE, PARTS } from '../terraces.js';
 const HERO = [
-  ['retail', '64%', '64%', 'In a running store, a store manager crouches to check the fit of a new shoe while he listens to the customer.'],
-  ['insurance', '80%', '80%', 'An insurance specialist leans in to a live video call, looking closely at a customer\'s damaged car.'],
-  ['agency', '60%', '85%', 'Two people at an advertising agency look closely at a yellow raincoat, with the finished ad on the wall behind them.'],
+  ['retail', 780, '50% 92%', 'In a running store, a store manager crouches to check the fit of a new shoe while he listens to the customer.'],
+  ['insurance', 855, '45% 70%', 'An insurance specialist leans in to a live video call, looking closely at a customer\'s damaged car.'],
+  ['agency', 870, '100% 80%', 'Two people at an advertising agency look closely at a yellow raincoat, with the finished ad on the wall behind them.'],
 ];
 ---
 <Base title="Home" description="Brand Nexus AI is an AI transformation consultancy. We help you decide where AI is worth using, build it into the way your business runs, and prepare your people to lead it.">
@@ -21,10 +21,9 @@ const HERO = [
 .first .big{font-size:clamp(18px,1.45vw,22px);margin:20px 0 0;max-width:42ch}.first .big+p{margin-top:12px;max-width:52ch;font-size:17px}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px}
 .cred{margin-top:clamp(22px,3.4vh,40px)}.cred b{display:block;font-weight:800;font-size:clamp(20px,1.7vw,25px);letter-spacing:-.015em;line-height:1.2}.cred span{display:block;font-size:17px;margin-top:3px}
-.shot-hero{position:relative;isolation:isolate;container-type:size}
-.shot-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x) 40%;opacity:0;visibility:hidden;transition:opacity 0s 1.2s,visibility 0s 1.2s}
+.shot-hero{position:relative;isolation:isolate}
+.shot-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transition:opacity 0s 1.2s,visibility 0s 1.2s}
 .shot-hero img.on{opacity:1;visibility:visible;z-index:1;transition:opacity 1.2s}
-@container (max-aspect-ratio:19/20){.shot-hero img{object-position:var(--n) 40%}}
 .turn{position:absolute;z-index:2;right:0;bottom:0;display:flex;background:var(--ground)}
 .turn button{width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .turn i{width:12px;height:12px;border:2px solid var(--ink)}.turn [aria-current=true] i{background:var(--ink)}.turn button:hover i{border-color:var(--violet)}.turn [aria-current=true]:hover i{background:var(--violet)}
@@ -43,6 +42,7 @@ const HERO = [
 .proof{background:var(--violet);color:#fff;padding:var(--gap) var(--pad)}
 .proof .cards{margin:clamp(28px,4vw,56px) 0 28px}.proof .card{border-color:#fff}.proof .more{background:#fff}.proof .more:hover{background:var(--ink)}
 .end .ask{max-width:54ch;font-size:clamp(18px,1.4vw,21px);margin-top:22px}
+@media(min-width:820px) and (max-width:1200px){.turn button{width:34px}}
 @media(max-width:1100px){.four,.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.three{grid-template-columns:1fr;gap:44px}.three li{grid-template:auto/minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}}
 @media(max-width:819px){.hero{display:block;min-height:0}.first{padding:28px var(--pad) 30px}.kind{margin-bottom:10px;font-size:16px}.shot-hero{aspect-ratio:4/3;margin-bottom:44px}.turn{top:100%;bottom:auto}}
@@ -56,7 +56,7 @@ const HERO = [
 <div class="act"><a class="btn" href="/talk-to-us">Talk to us</a><a class="more" href="/what-we-do">See what we do</a></div>
 <p class="cred"><b>Trusted by ambitious companies of every size</b><span>Including 40+ Fortune&nbsp;500 enterprises</span></p></section>
 <div class="shot-hero" role="group" aria-roledescription="carousel" aria-label="Photographs of people at work">
-{HERO.map(([n, x, narrow, alt], i) => <img class:list={[{ on: !i }]} src={`/photos/hero-${n}.webp`} srcset={`/photos/hero-${n}-750.webp 750w, /photos/hero-${n}.webp 1120w`} sizes="(max-width:819px) 100vw, 55vw" width="1120" height="896" alt={alt} style={`--x:${x};--n:${narrow}`} fetchpriority={i ? 'low' : 'high'} />)}
+{HERO.map(([n, w, pos, alt], i) => <picture><source media="(max-width:819px)" srcset={`/photos/hero-${n}-phone.webp`} /><img class:list={['photo', { on: !i }]} src={`/photos/hero-${n}.webp`} width={w} height="896" alt={alt} style={`object-position:${pos}`} fetchpriority={i ? 'low' : 'high'} /></picture>)}
 <div class="turn"><button class="hold" type="button" aria-label="Pause the photographs"><svg class="stop" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg></button>
 {HERO.map((_, i) => <button class="dot" type="button" aria-label={`Show photograph ${i + 1} of ${HERO.length}`} aria-current={i ? 'false' : 'true'}><i></i></button>)}</div></div>
 </div>
