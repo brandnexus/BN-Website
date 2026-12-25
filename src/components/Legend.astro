@@ -1,0 +1,7 @@
+---
+import { KEY } from '../terraces.js';
+---
+<ul class="legend">{KEY.map(([art, word]) => <li><Fragment set:html={art} />{word}</li>)}</ul>
+<style is:global>
+.legend{display:flex;flex-wrap:wrap;gap:12px 30px}.legend li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}.legend svg{height:30px;width:34px;flex:none}
+</style>

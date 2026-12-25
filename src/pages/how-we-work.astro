@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import { STAGES, IMG } from '../data.js';
+import { STAGES } from '../data.js';
+import { STILL } from '../terraces.js';
+import Legend from '../components/Legend.astro';
 ---
 <Base title="How we work" description="Start small, see that it works, then grow. What happens in Crawl, Walk and Run, and what you get from each.">
 <style is:global>
-.row{--h:clamp(380px,46vw,640px)}#crawl img,#walk img{width:calc(var(--h)*.5565);object-fit:cover;object-position:bottom}#crawl img{height:calc(var(--h)*.487)}#walk img{height:calc(var(--h)*.74)}
-@media(max-width:760px){.row{--h:260px}#run img{height:260px}}
 .test{border-top:2px solid var(--ink);padding-top:14px;margin-top:22px;max-width:44ch}.test b{display:block}
 .open{margin-top:22px;max-width:52ch}
 .open summary{display:inline-flex;align-items:center;gap:12px;cursor:pointer;list-style:none;font-weight:800;color:var(--link);background:#e4dfff;padding:12px 18px;transition:color .15s,background-color .15s}
@@ -15,7 +15,8 @@ import { STAGES, IMG } from '../data.js';
 .open li{padding:14px 0;border-bottom:1px solid var(--line)}.open li:last-child{border-bottom:0}
 </style>
 <section class="top"><h1>How we work</h1><p class="big">You start small, see that it works, and then grow. Crawl and Walk each end with a test before you go further.</p></section>
-<div class="rows">{STAGES.map(([k, n, d, get, th, t, steps]) => <section class="row" id={k}><img src={IMG[k]} alt="" width="640" height="1150" loading="lazy"><div><h2>{n}</h2><p class="big">{d}</p><h3 class="gets">What you get</h3><ul class="get">{get.map(g => <li>{g}</li>)}</ul><details class="open"><summary>What happens in {n}</summary><ul>{steps.map(s => <li>{s}</li>)}</ul></details><p class="test"><b>{th}</b>{t}</p></div></section>)}</div>
+<div style="padding:28px var(--pad) 0"><Legend /></div>
+<div class="rows">{STAGES.map(([k, n, d, get, th, t, steps]) => <section class="row" id={k}><div class="art" set:html={STILL[k]} /><div><h2>{n}</h2><p class="big">{d}</p><h3 class="gets">What you get</h3><ul class="get">{get.map(g => <li>{g}</li>)}</ul><details class="open"><summary>What happens in {n}</summary><ul>{steps.map(s => <li>{s}</li>)}</ul></details><p class="test"><b>{th}</b>{t}</p></div></section>)}</div>
 <section class="band" style="border-top:2px solid var(--ink)"><h2>One team, start to finish</h2><p class="big" style="margin-top:20px;max-width:42ch">Our team covers strategy, data science, engineering and architecture. We design it with you, build it, and train your people to run it.</p></section>
 <section class="end"><h2>See what it has done.</h2><a class="btn" href="/case-studies">See our case studies</a></section>
 </Base>

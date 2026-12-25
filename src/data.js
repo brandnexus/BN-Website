@@ -1,8 +1,7 @@
 // Site words that repeat across pages. Change them here.
 
 export const IMG = {
-  full: '/tower-run.webp', build: '/tower-build.webp', train: '/tower-train.webp', advise: '/tower-advise.webp',
-  crawl: '/tower-crawl.webp', walk: '/tower-walk.webp', run: '/tower-run.webp'
+  full: '/terrace-full.svg', build: '/terrace-build.svg', train: '/terrace-train.svg', advise: '/terrace-advise.svg'
 };
 
 // key, name, short line, what we do, what you get

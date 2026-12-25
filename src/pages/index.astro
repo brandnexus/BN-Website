@@ -1,61 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
 import CaseCard from '../components/CaseCard.astro';
+import Legend from '../components/Legend.astro';
 import { OFFERS, CASES, IMG } from '../data.js';
+import { HERO, STAGE } from '../terraces.js';
+const GROW = [['crawl', 'Crawl', 'Set the foundation, and put a few small things to use.'], ['walk', 'Walk', 'Build it in one or more parts of your business, then scale it.'], ['run', 'Run', 'You are AI native. AI works across your business, and value grows as you scale.']];
 ---
 <Base title="Home" description="Brand Nexus AI helps companies create value with AI. Your people lead the work with AI agents beside them, and your company learns from every job. Trusted by 40+ Fortune 500 enterprises.">
-<link slot="head" rel="preload" as="image" href="/tower-run.webp">
 <style is:global>
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(20px,4vw,72px);padding:0 var(--pad)}
-.first{grid-column:1;min-height:calc(100svh - var(--top));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:28px 0 48px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4vw,72px);padding:28px var(--pad) 48px;min-height:calc(100svh - var(--top));align-items:center}
+.first{display:flex;flex-direction:column;align-items:flex-start}
 .kind{font-weight:800;font-size:18px;color:var(--soft);margin-bottom:16px}
 .first .big{margin:22px 0 28px}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
-.hint{font-size:16px;color:var(--soft);margin-top:8px}
 .cred{font-weight:800;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.015em;margin-top:clamp(24px,4vh,48px);line-height:1.25}.cred span{display:block;font-weight:500;letter-spacing:0;font-size:.82em;margin-top:2px}
-.model{grid-column:2;grid-row:1/4;position:sticky;top:var(--top);height:calc(100svh - var(--top));padding:22px 0 18px}
-@media(min-width:820px){.model{display:flex;justify-content:center}}
-.tower{position:relative;height:100%;max-height:820px;aspect-ratio:640/1150;margin-right:110px;align-self:center}
-.tower img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s cubic-bezier(.2,.8,.2,1)}
-.tower img.on{opacity:1}
-.tower svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:opacity .4s}
-.tower svg path{fill:none;stroke-linecap:round}
-.lit path{stroke-dashoffset:125;animation:up 10s cubic-bezier(.4,0,.6,1) infinite}
-.tower.down .lit path{animation-name:down}
-.still .lit path{animation-play-state:paused}
-@keyframes up{0%{stroke-dashoffset:calc(125px - var(--g))}86%,100%{stroke-dashoffset:calc(-1005px - var(--g))}}
-@keyframes down{0%{stroke-dashoffset:calc(-1005px - var(--g))}86%,100%{stroke-dashoffset:calc(125px - var(--g))}}
-#hold{position:absolute;left:100%;bottom:0;width:44px;height:44px;margin-left:-8px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-#hold::before{content:"";width:11px;height:13px;border:solid var(--soft);border-width:0 4px;box-sizing:border-box}
-#hold[aria-pressed=true]::before{width:0;height:0;border-width:7px 0 7px 12px;border-color:transparent transparent transparent var(--soft)}
-#hold:hover{background:#e4dfff}
-.tower span{position:absolute;left:100%;width:150px;font-weight:800;font-size:17px;line-height:1.2;transform:translateY(-50%);transition:top .7s cubic-bezier(.2,.8,.2,1)}
-.grow{grid-column:1;height:230svh}
-.grow>div{position:sticky;top:var(--top);height:calc(100svh - var(--top));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.steps{width:100%;max-width:520px;margin:26px 0 16px;border-top:2px solid var(--ink)}
-.steps button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--soft);font:inherit;padding:16px 0;cursor:pointer}
-.steps b{display:block;font-size:clamp(30px,3vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
-.steps span{display:block;font-size:19px;line-height:1.35;margin-top:4px;max-width:30ch}
-.steps button[aria-current]{color:var(--ink);border-left:8px solid var(--ink);padding-left:18px}
-.steps button:not([aria-current]) span{display:none}
-.steps img{display:none}
-.learn{grid-column:1;min-height:calc(100svh - var(--top));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.learn .big{margin-top:20px}
-@media(max-width:819px){.stage{display:block}.first{min-height:0;padding:26px 0 8px}.kind{margin-bottom:10px;font-size:16px}.first .big{margin:14px 0 18px}.cred{margin-top:18px}
-.model{position:relative;top:0;height:auto;padding:14px 0 0}.tower{height:440px;margin:0}.tower span{width:112px;font-size:15px}
-.grow{height:auto;padding-top:var(--gap)}.grow>div{position:static;height:auto;display:block}
-.steps button{cursor:default;color:var(--ink);padding:22px 0;border-left:0!important;padding-left:0!important}.steps button span{display:block!important}.steps img{display:block;width:167px;height:300px;object-fit:cover;object-position:bottom;margin-top:14px}.steps [data-stage=crawl] img{height:146px}.steps [data-stage=walk] img{height:222px}
-.learn{min-height:0;padding-top:var(--gap)}}
+.art{position:relative}.art svg[role=img]{display:block;width:100%;height:auto;font-family:var(--font)}
+.hero svg[role=img]{max-height:calc(100svh - var(--top) - 170px)}.hero .legend{margin-top:20px;justify-content:center}
+.hold{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.hold::before{content:"";width:11px;height:13px;border:solid var(--soft);border-width:0 4px;box-sizing:border-box}
+.hold[aria-pressed=true]::before{width:0;height:0;border-width:7px 0 7px 12px;border-color:transparent transparent transparent var(--soft)}
+.hold:hover{background:#e4dfff}
+.grow{border-top:2px solid var(--ink);padding:var(--gap) var(--pad)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,2.5vw,44px);margin:clamp(20px,3vw,44px) 0 32px}
+.three li{display:grid;grid-template-rows:subgrid;grid-row:span 2}.three svg{align-self:end}
+.three div{border-top:2px solid var(--ink);margin-top:22px;padding-top:14px}.three p{margin-top:6px;max-width:32ch}
+@media(max-width:1000px){.three{grid-template-columns:1fr;gap:44px}.three li{grid-template:auto/minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}}
+@media(max-width:819px){.stage{display:block;min-height:0;padding-top:26px}.kind{margin-bottom:10px;font-size:16px}.first .big{margin:14px 0 18px}.cred{margin-top:18px}.hero{margin-top:26px}.hero svg[role=img]{max-height:none}.hero .legend{justify-content:flex-start}}
+@media(max-width:640px){.three li{display:block}}
+@media(prefers-reduced-motion:reduce){.flow,.hold{display:none}}
 .offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(36px,5vw,72px)}
 .offers a{display:block}.offers h3{color:var(--link)}.offers a:hover h3{color:var(--violet)}.offers a{padding:16px;margin:-16px}.offers a:hover{background:#e4dfff}
-.offers img{height:clamp(260px,22vw,360px);width:auto;max-width:100%;object-fit:contain;object-position:left;display:block;margin-bottom:22px}
+.offers img{width:100%;max-width:300px;height:auto;display:block;margin-bottom:18px}
 .offers p{margin-top:8px;max-width:24ch}
 @media(max-width:1000px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.offers{gap:36px 20px}.offers p{font-size:16px}.offers h3{font-size:20px}.offers img{height:240px;margin-bottom:12px}}
+@media(max-width:480px){.offers{gap:36px 20px}.offers p{font-size:16px}.offers h3{font-size:20px}}
 .proof{background:var(--violet);color:#fff;padding:var(--gap) var(--pad)}
 .proof .cards{margin:clamp(28px,4vw,56px) 0 28px}.proof .card{border-color:#fff}
 @media(max-width:640px){.proof .story{display:none}}
-.proof .more{background:#fff}.proof .more:hover{background:var(--ink)}.steps button:hover{color:var(--link)}
+.proof .more{background:#fff}.proof .more:hover{background:var(--ink)}
 </style>
 <div class="stage">
 <section class="first"><p class="kind">AI transformation consultancy</p>
@@ -64,37 +46,22 @@ import { OFFERS, CASES, IMG } from '../data.js';
 <div class="act"><a class="btn" href="/talk-to-us">Talk to us</a><a class="more" href="/what-we-do">See what we do</a></div>
 <p class="hint">Bring one AI decision.</p>
 <p class="cred"><span>Trusted by ambitious companies of every size,</span> including 40+ Fortune&nbsp;500 enterprises.</p></section>
-<div class="model"><div class="tower" id="tower"><img src="/tower-run.webp" class="on" data-s="run" alt="A white tower in four parts. It starts with shared knowledge at the bottom, then your people, then AI agents, with value on top. A line runs from the top back down to the bottom."><img src="/tower-crawl.webp" data-s="crawl" alt=""><img src="/tower-walk.webp" data-s="walk" alt=""><svg viewBox="0 0 640 1150" aria-hidden="true"><mask id="seen" maskUnits="userSpaceOnUse" x="-50" y="0" width="740" height="1150"><path pathLength="1000" stroke="#fff" stroke-width="60" style="stroke-linecap:butt"/></mask><g class="lit" mask="url(#seen)"><path pathLength="1000" stroke="#5a3cff" stroke-opacity="0.1" stroke-width="30" stroke-dasharray="120 2000" style="--g:0px"/><path pathLength="1000" stroke="#5a3cff" stroke-opacity="0.2" stroke-width="20" stroke-dasharray="96 2000" style="--g:12px"/><path pathLength="1000" stroke="#6f55ff" stroke-opacity="0.55" stroke-width="12" stroke-dasharray="72 2000" style="--g:24px"/><path pathLength="1000" stroke="#a795ff" stroke-opacity="1" stroke-width="7" stroke-dasharray="46 2000" style="--g:37px"/><path pathLength="1000" stroke="#ffffff" stroke-opacity="1" stroke-width="4" stroke-dasharray="26 2000" style="--g:47px"/></g></svg><span>Shared knowledge learns</span><span>Your people lead and decide</span><span>AI agents work beside them</span><span>Value grows</span><button id="hold" type="button" aria-pressed="false" aria-label="Pause motion"></button></div></div>
-<section class="grow" id="grow"><div><h2>Start small. Then grow.</h2>
-<ol class="steps">
-<li><button type="button" data-stage="crawl"><b>Crawl</b><span>Set the foundation, and put a few small things to use.</span><img src="/tower-crawl.webp" alt="" loading="lazy"></button></li>
-<li><button type="button" data-stage="walk"><b>Walk</b><span>Build it in one or more parts of your business, then scale it.</span><img src="/tower-walk.webp" alt="" loading="lazy"></button></li>
-<li><button type="button" data-stage="run"><b>Run</b><span>You are AI native. AI works across your business, and value grows as you scale.</span><img src="/tower-run.webp" alt="" loading="lazy"></button></li>
-</ol><a class="more" href="/how-we-work">See how we work</a></div></section>
-<section class="learn" id="learn"><h2>Your company learns from every job.</h2><p class="big">Each lesson goes back into shared knowledge, so the next job starts further ahead.</p></section>
+<div class="art hero" data-motion><Fragment set:html={HERO} /><button class="hold" type="button" aria-pressed="false" aria-label="Pause motion"></button><Legend /></div>
 </div>
-<section class="band"><h2>What we can do for you</h2><div class="offers">{OFFERS.map(([k, n, d]) => <a href={`/what-we-do#${k}`}><img src={IMG[k]} alt="" loading="lazy" width="400" height="719"><h3>{n}</h3><p>{d}</p></a>)}</div></section>
+<section class="grow"><h2>Start small. Then grow.</h2>
+<div class="art" data-motion><button class="hold" type="button" aria-pressed="false" aria-label="Pause motion"></button>
+<ol class="three">{GROW.map(([k, n, d]) => <li><Fragment set:html={STAGE[k]} /><div><h3>{n}</h3><p>{d}</p></div></li>)}</ol></div>
+<a class="more" href="/how-we-work">See how we work</a></section>
+<section class="band" style="border-top:2px solid var(--ink)"><h2>What we can do for you</h2><div class="offers">{OFFERS.map(([k, n, d]) => <a href={`/what-we-do#${k}`}><img src={IMG[k]} alt="" loading="lazy" width="490" height="500"><h3>{n}</h3><p>{d}</p></a>)}</div></section>
 <section class="proof"><h2>What our clients achieved</h2><div class="cards">{CASES.slice(0, 3).map(c => <CaseCard item={c} link />)}</div><a class="more" href="/case-studies">See other case studies</a></section>
 <section class="end"><h2>Which AI decision is in front of you?</h2><a class="btn" href="/talk-to-us">Talk to us</a><p>We talk through that one decision and what it would take to settle it.</p></section>
 <script is:inline>
-{
-/* Crawl, Walk, Run: scrolling moves the step, clicking a step scrolls there. */
-const $ = id => document.getElementById(id);
-const steps = [...document.querySelectorAll('.steps button')], grow = $('grow'), wide = matchMedia('(min-width:820px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
-const at = () => { const r = grow.getBoundingClientRect(), span = r.height - innerHeight; return { near: r.top < innerHeight * .45, past: $('learn').getBoundingClientRect().top < innerHeight * .5, i: Math.min(2, Math.max(0, Math.floor((-r.top + 72) / span * 3))) }; };
-steps.forEach((b, i) => b.addEventListener('click', () => { if (!wide.matches) return; const r = grow.getBoundingClientRect(), span = r.height - innerHeight; scrollTo({ top: scrollY + r.top - 72 + span * (i + .5) / 3, behavior: calm.matches ? 'auto' : 'smooth' }); }));
-const TAGS = {'crawl': [58.0, 68.0, 77.0, 86.5], 'walk': [38.2, 55.2, 69.6, 84.2], 'run': [15.5, 40.8, 60.8, 81.2]}, tower = $('tower');
-const LINE = {"crawl": ["M453.4 1098.1L472.1 1088.6L489.3 1078.5L504.9 1067.9L518.9 1056.8L531.1 1045.5L541.6 1033.8L550.3 1022L557.2 1010.1L562.3 998L565.6 986L567.1 974.1L567 962.3L565.2 950.7L561.8 939.3L556.9 928.1L550.5 917.3L542.8 906.8L533.8 896.7L523.5 886.9L512.2 877.6L499.8 868.8L486.4 860.4L472.2 852.4L457.2 845L441.5 838L425.2 831.5L408.4 825.6L391.2 820.1L373.6 815.2L355.7 810.7L337.6 806.8L319.3 803.3L301.1 800.4L282.9 797.9L264.8 795.9L246.9 794.4L229.2 793.4L211.9 792.8L195.1 792.7L178.7 793L162.9 793.7L147.8 794.8L133.4 796.3L119.8 798.2L107.2 800.4L95.4 802.9L84.8 805.7L75.3 808.8L66.9 812.2L59.9 815.7L54.1 819.5L49.8 823.3L46.9 827.3L45.6 831.4L45.8 835.5L47.6 839.6L51 843.6L56.1 847.5L62.8 851.2L71.3 854.8L81.3 858.1L93 861.1L106.2 863.7L120.9 865.9L137.1 867.7L154.6 869L173.3 869.8L193.1 870L213.8 869.6L235.4 868.6L257.6 866.9L280.3 864.6L303.2 861.6L326.3 857.9L349.3 853.5L372 848.6L394.2 842.9L415.8 836.7L436.5 829.9L456.3 822.6L475 814.7L492.4 806.4L508.4 797.7L522.9 788.7L535.8 779.3L547.1 769.7L556.7 759.9L564.5 749.9L570.5 739.9L574.7 729.8L577.2 719.7L577.8 709.7L576.8 699.7L574 689.9L569.6 680.3L563.6 670.9L556.1 661.7L547.1 652.8L536.7 644.2L531 640", "252.5 217.3 57.4 10.4 462.4 1000"], "walk": ["M453.4 1098.1L472.1 1085.9L489.4 1073.1L505.1 1059.8L519.1 1046.1L531.5 1032.1L542 1017.9L550.8 1003.6L557.8 989.1L563 974.6L566.4 960.2L568 945.9L567.9 931.7L566.2 917.7L562.8 904L558 890.6L551.6 877.5L543.9 864.7L534.9 852.4L524.7 840.5L513.3 829L500.9 817.9L487.5 807.3L473.3 797.2L458.2 787.5L442.5 778.4L426.1 769.7L409.2 761.5L391.8 753.8L374.1 746.6L356.1 739.8L337.9 733.5L319.5 727.7L301.1 722.3L282.7 717.4L264.4 712.9L246.3 708.8L228.5 705.2L211 701.9L194 699L177.4 696.5L161.4 694.4L146.1 692.5L131.5 691L117.7 689.8L104.8 688.8L92.8 688.1L82 687.6L72.2 687.3L63.7 687.2L56.4 687.2L50.5 687.3L46 687.5L43 687.7L41.5 688L41.6 688.2L43.3 688.3L46.7 688.4L51.8 688.3L58.5 688L67 687.4L77.1 686.7L88.9 685.6L102.3 684.1L117.3 682.3L133.7 680.1L151.5 677.4L170.5 674.3L190.7 670.6L211.9 666.5L233.9 661.8L256.6 656.5L279.8 650.8L303.3 644.5L326.9 637.6L350.5 630.2L373.8 622.4L396.6 614L418.7 605.2L440.1 596L460.4 586.4L479.6 576.4L497.5 566.2L514 555.6L528.9 544.9L542.2 534L553.9 522.9L563.7 511.8L571.7 500.6L578 489.4L582.3 478.3L584.9 467.2L585.6 456.2L584.5 445.4L581.7 434.7L577.2 424.1L571 413.8L563.3 403.8L554.1 393.9L543.4 384.3L537.6 379.6", "224.3 264.1 19.6 34.7 457.2 1000"], "run": ["M453.4 1098.1L472.2 1082.8L489.5 1067L505.3 1050.8L519.4 1034.2L531.9 1017.3L542.5 1000.2L551.4 983L558.5 965.7L563.7 948.5L567.2 931.3L568.9 914.3L568.9 897.4L567.3 880.8L564 864.5L559.2 848.5L552.9 832.8L545.2 817.6L536.2 802.7L526 788.3L514.6 774.3L502.2 760.7L488.8 747.6L474.5 735L459.4 722.9L443.5 711.2L427.1 700L410.1 689.2L392.6 678.9L374.7 669.1L356.6 659.7L338.2 650.7L319.7 642.1L301.1 634L282.5 626.2L264.1 618.8L245.8 611.8L227.7 605.1L210 598.7L192.7 592.7L175.9 586.9L159.7 581.4L144.1 576.1L129.2 571.1L115.2 566.2L102 561.6L89.9 557L78.7 552.7L68.8 548.4L60 544.1L52.5 540L46.4 535.8L41.7 531.6L38.5 527.4L36.8 523.1L36.8 518.7L38.4 514.2L41.7 509.5L46.8 504.6L53.5 499.4L62 494L72.3 488.3L84.2 482.3L97.8 475.9L113 469.2L129.7 462.1L147.8 454.6L167.3 446.7L187.9 438.4L209.6 429.6L232.2 420.5L255.4 410.9L279.3 400.9L303.4 390.5L327.7 379.8L351.9 368.7L375.9 357.3L399.4 345.5L422.3 333.6L444.3 321.4L465.3 308.9L485.1 296.4L503.5 283.7L520.6 270.9L536 258.1L549.8 245.3L561.8 232.5L572 219.7L580.3 207L586.7 194.4L591.3 182L593.9 169.6L594.7 157.5L593.6 145.5L590.7 133.7L586.1 122.1L579.8 110.8L571.8 99.6L562.3 88.6L551.3 77.8L545.3 72.5", "230.6 206.7 96.9 9.5 456.3 1000"]};
-const svg = tower.querySelector('svg'), paths = [...svg.querySelectorAll('path')]; let drawn = '', held = false, inView = true;
-const rest = () => tower.classList.toggle('still', held || !inView);
-$('hold').addEventListener('click', e => { held = !held; e.currentTarget.setAttribute('aria-pressed', held); rest(); });
-new IntersectionObserver(e => { inView = e[0].isIntersecting; rest(); }).observe(tower);
-/* The light climbs from knowledge to value. In "Your company learns" it comes back down. */
-const light = (k, down) => { if (drawn === k + down) return; drawn = k + down; svg.style.opacity = 0; setTimeout(() => { paths.forEach(p => p.setAttribute('d', LINE[k][0])); paths[0].setAttribute('stroke-dasharray', LINE[k][1]); tower.classList.toggle('down', down); const g = svg.querySelector('.lit'), c = g.cloneNode(true); g.replaceWith(c); paths.forEach((p, i) => { if (i) c.children[i - 1].setAttribute('d', LINE[k][0]); }); svg.style.opacity = 1; }, 500); };
-const show = s => { const k = TAGS[s] ? s : 'run'; light(k, s === 'learn'); tower.querySelectorAll('img').forEach(i => i.classList.toggle('on', i.dataset.s === k)); tower.querySelectorAll('span').forEach((t, i) => t.style.top = TAGS[k][3 - i] + '%'); }; show('run');
-let state = '';
-const look = () => { const a = at(), s = !wide.matches ? 'home' : a.past ? 'learn' : a.near ? steps[a.i].dataset.stage : 'home'; steps.forEach((b, i) => i === a.i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); if (s !== state) { state = s; show(s); } };
-addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); look();
-}
+/* The learning dot. It stops when its drawing is off screen, on pause, and never shows under reduced motion. */
+document.querySelectorAll('[data-motion]').forEach(box => {
+  const art = [...box.querySelectorAll('svg[role=img]')], hold = box.querySelector('.hold'); let held = false, seen = true;
+  const set = () => art.forEach(s => held || !seen ? s.pauseAnimations() : s.unpauseAnimations());
+  hold.addEventListener('click', () => { held = !held; hold.setAttribute('aria-pressed', held); set(); });
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; set(); }).observe(box);
+});
 </script>
 </Base>
