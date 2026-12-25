@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import { VIDEOS, CHANNEL } from '../data.js';
+import { VIDEOS, CHANNEL, TERMS } from '../data.js';
 ---
 <Base title="Resources" description="Videos on business applications of AI for marketing, sales and service, with new ones every month.">
 <style is:global>
+.terms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px clamp(24px,5vw,90px)}.terms .open:first-child{margin-top:0}@media(max-width:900px){.terms{grid-template-columns:1fr}}
+.vid p{font-size:17px}
 .lib{padding:clamp(28px,4vw,56px) var(--pad) var(--gap)}
 .new{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:var(--ink);color:var(--ground)}
 .new div{padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
@@ -32,12 +34,13 @@ import { VIDEOS, CHANNEL } from '../data.js';
 .foot{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:30px}
 @media(max-width:900px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.vids,.new{grid-template-columns:1fr}.find input{width:100%}.new .shot{order:-1;aspect-ratio:16/9;min-height:0}}
 </style>
-<section class="top"><h1>Resources</h1><p class="big">Videos on business applications of AI, with new ones every month.</p></section>
+<section class="top"><h1>Resources</h1><p class="big">New AI tools come out every week, and it is hard to know which ones matter to a business. These videos show what the tools can do for marketing, sales and service teams, with real examples. New videos come out every month.</p></section>
 <section class="lib"><a class="new" id="new" target="_blank" rel="noopener" href={VIDEOS[0].url}><div><span class="meta">Newest</span><h2>{VIDEOS[0].t}</h2><span class="meta">{VIDEOS[0].in.join(', ')}</span></div><span class="shot"></span></a>
 <div class="find"><fieldset id="topics"><legend hidden>Topics</legend></fieldset><input id="q" type="search" placeholder="Search videos" aria-label="Search videos"></div>
 <p class="meta" id="count" role="status"></p><div class="vids" id="vids"></div>
 <div class="foot"><button class="btn" id="showmore" type="button" hidden>Show more</button><a class="more" href={CHANNEL} target="_blank" rel="noopener">Subscribe on YouTube</a></div></section>
 <dialog id="player" aria-labelledby="ptitle"><div class="bar"><h2 id="ptitle"></h2><button type="button" id="pclose" aria-label="Close video">&times;</button></div><div class="frame" id="frame"></div></dialog>
+<section class="band terms" style="border-top:2px solid var(--ink)"><h2>New to AI? Start here</h2><div>{TERMS.map(([t, d]) => <details class="open"><summary>{t}</summary><div><p>{d}</p></div></details>)}</div></section>
 <section class="end"><h2>Want this in your business?</h2><a class="btn" href="/what-we-do">See what we do</a></section>
 <script is:inline define:vars={{ FALLBACK: VIDEOS }}>
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -52,7 +55,7 @@ const paint = () => {
   const q = $('q').value.trim().toLowerCase(), [n] = list, hit = list.filter(v => (topic === 'All' || v.in.includes(topic)) && v.t.toLowerCase().includes(q));
   $('new').href = n.url; $('new').dataset.v = vid(n); $('new').innerHTML = `<div><span class="meta">Newest</span><h2>${esc(n.t)}</h2><span class="meta">${esc(line(n))}</span></div>${shot(n)}`;
   $('count').textContent = hit.length ? `${hit.length} ${hit.length === 1 ? 'video' : 'videos'}` : 'No videos match. Try another word or topic.';
-  $('vids').innerHTML = hit.slice(0, shown).map(v => `<a class="vid" href="${esc(v.url)}" data-v="${vid(v)}" target="_blank" rel="noopener">${shot(v)}<h3>${esc(v.t)}</h3><span class="meta">${esc(line(v))}</span></a>`).join('');
+  $('vids').innerHTML = hit.slice(0, shown).map(v => `<a class="vid" href="${esc(v.url)}" data-v="${vid(v)}" target="_blank" rel="noopener">${shot(v)}<h3>${esc(v.t)}</h3>${v.about ? `<p>${esc(v.about)}</p>` : ''}<span class="meta">${esc(line(v))}</span></a>`).join('');
   $('showmore').hidden = hit.length <= shown;
 };
 $('topics').addEventListener('click', e => { if (e.target.tagName !== 'BUTTON') return; topic = e.target.textContent; shown = 12; $('topics').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e.target)); paint(); });

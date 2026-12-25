@@ -1,0 +1,4 @@
+---
+const { name, alt, sizes = '(max-width:760px) 100vw, 50vw', eager = false, w = 1200, h = 800 } = Astro.props;
+---
+<img class="photo" src={`/photos/${name}.webp`} srcset={`/photos/${name}-750.webp 750w, /photos/${name}.webp ${w}w`} sizes={sizes} alt={alt} width={w} height={h} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined}>

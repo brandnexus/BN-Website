@@ -1,67 +1,61 @@
 ---
 import Base from '../layouts/Base.astro';
 import CaseCard from '../components/CaseCard.astro';
+import Fold from '../components/Fold.astro';
 import Legend from '../components/Legend.astro';
-import { OFFERS, CASES, IMG } from '../data.js';
-import { HERO, STAGE } from '../terraces.js';
-const GROW = [['crawl', 'Crawl', 'Set the foundation, and put a few small things to use.'], ['walk', 'Walk', 'Build it in one or more parts of your business, then scale it.'], ['run', 'Run', 'You are AI native. AI works across your business, and value grows as you scale.']];
+import Photo from '../components/Photo.astro';
+import { FOUR, OFFERS, STAGES, CASES } from '../data.js';
+import { STAGE, PARTS } from '../terraces.js';
 ---
-<Base title="Home" description="Brand Nexus AI helps companies create value with AI. Your people lead the work with AI agents beside them, and your company learns from every job. Trusted by 40+ Fortune 500 enterprises.">
+<Base title="Home" description="Brand Nexus AI is an AI transformation consultancy. We help you decide where AI is worth using, build it into the way your business runs, and prepare your people to lead it.">
 <style is:global>
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4vw,72px);padding:28px var(--pad) 48px;min-height:calc(100svh - var(--top));align-items:center}
-.first{display:flex;flex-direction:column;align-items:flex-start}
-.kind{font-weight:800;font-size:18px;color:var(--soft);margin-bottom:16px}
-.first .big{margin:22px 0 28px}
-.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
-.cred{font-weight:800;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.015em;margin-top:clamp(24px,4vh,48px);line-height:1.25}.cred span{display:block;font-weight:500;letter-spacing:0;font-size:.82em;margin-top:2px}
-.art{position:relative}.art svg[role=img]{display:block;width:100%;height:auto;font-family:var(--font)}
-.hero svg[role=img]{max-height:calc(100svh - var(--top) - 170px)}.hero .legend{margin-top:20px;justify-content:center}
-.hold{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.hold::before{content:"";width:11px;height:13px;border:solid var(--soft);border-width:0 4px;box-sizing:border-box}
-.hold[aria-pressed=true]::before{width:0;height:0;border-width:7px 0 7px 12px;border-color:transparent transparent transparent var(--soft)}
-.hold:hover{background:#e4dfff}
-.grow{border-top:2px solid var(--ink);padding:var(--gap) var(--pad)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,2.5vw,44px);margin:clamp(20px,3vw,44px) 0 32px}
-.three li{display:grid;grid-template-rows:subgrid;grid-row:span 2}.three svg{align-self:end}
-.three div{border-top:2px solid var(--ink);margin-top:22px;padding-top:14px}.three p{margin-top:6px;max-width:32ch}
-@media(max-width:1000px){.three{grid-template-columns:1fr;gap:44px}.three li{grid-template:auto/minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}}
-@media(max-width:819px){.stage{display:block;min-height:0;padding-top:26px}.kind{margin-bottom:10px;font-size:16px}.first .big{margin:14px 0 18px}.cred{margin-top:18px}.hero{margin-top:26px}.hero svg[role=img]{max-height:none}.hero .legend{justify-content:flex-start}}
-@media(max-width:640px){.three li{display:block}}
-@media(prefers-reduced-motion:reduce){.flow,.hold{display:none}}
-.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(36px,5vw,72px)}
-.offers a{display:block}.offers h3{color:var(--link)}.offers a:hover h3{color:var(--violet)}.offers a{padding:16px;margin:-16px}.offers a:hover{background:#e4dfff}
-.offers img{width:100%;max-width:300px;height:auto;display:block;margin-bottom:18px}
-.offers p{margin-top:8px;max-width:24ch}
-@media(max-width:1000px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.offers{gap:36px 20px}.offers p{font-size:16px}.offers h3{font-size:20px}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:min(calc(100svh - var(--top)),900px)}
+.first{padding:36px clamp(24px,3.5vw,60px) 40px var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.first h1{font-size:clamp(40px,min(4.5vw,8svh),78px)}
+.kind{font-weight:800;font-size:18px;color:var(--soft);margin-bottom:14px}
+.first .big{font-size:clamp(18px,1.45vw,22px);margin:20px 0 0;max-width:42ch}.first .big+p{margin-top:12px;max-width:52ch;font-size:17px}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px}
+.cred{margin-top:clamp(22px,3.4vh,40px)}.cred b{display:block;font-weight:800;font-size:clamp(20px,1.7vw,25px);letter-spacing:-.015em;line-height:1.2}.cred span{display:block;font-size:17px;margin-top:3px}
+.shot-hero{position:relative}.shot-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.lead{max-width:60ch;margin-top:18px;font-size:clamp(18px,1.4vw,21px)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(28px,4vw,56px)}
+.four li>svg{display:block;width:100%;max-width:230px;height:auto;margin-bottom:14px}.four h3{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:8px}
+.four .open summary{font-size:16px;padding:10px 14px}
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,40px);margin:clamp(28px,4vw,56px) 0 32px}
+.offers a{display:block}.offers img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin-bottom:16px}
+.offers h3{color:var(--link)}.offers a:hover h3{color:var(--violet)}.offers p{margin-top:8px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,2.5vw,44px);margin:clamp(20px,3vw,44px) 0 28px}
+.three li{display:grid;grid-template-rows:subgrid;grid-row:span 2}.three svg{align-self:end;display:block;width:100%;height:auto;font-family:var(--font)}
+.three div{border-top:2px solid var(--ink);margin-top:22px;padding-top:14px}.three p{margin-top:6px;max-width:36ch}
+.grow .legend{margin-bottom:32px}
 .proof{background:var(--violet);color:#fff;padding:var(--gap) var(--pad)}
-.proof .cards{margin:clamp(28px,4vw,56px) 0 28px}.proof .card{border-color:#fff}
-@media(max-width:640px){.proof .story{display:none}}
-.proof .more{background:#fff}.proof .more:hover{background:var(--ink)}
+.proof .cards{margin:clamp(28px,4vw,56px) 0 28px}.proof .card{border-color:#fff}.proof .more{background:#fff}.proof .more:hover{background:var(--ink)}
+.end .ask{max-width:54ch;font-size:clamp(18px,1.4vw,21px);margin-top:22px}
+@media(max-width:1100px){.four,.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.three{grid-template-columns:1fr;gap:44px}.three li{grid-template:auto/minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}}
+@media(max-width:819px){.hero{display:block;min-height:0}.first{padding:28px var(--pad) 30px}.kind{margin-bottom:10px;font-size:16px}.shot-hero{aspect-ratio:4/3}.shot-hero img{object-position:60% 40%}}
+@media(max-width:640px){.three li{display:block}.four,.offers{grid-template-columns:1fr;gap:44px}.four li>svg{max-width:200px}}
 </style>
-<div class="stage">
+<div class="hero">
 <section class="first"><p class="kind">AI transformation consultancy</p>
 <h1>We help companies create value with AI.</h1>
-<p class="big">Your people lead the work with AI agents beside them, and your company learns from every job.</p>
+<p class="big">We help you decide where AI is worth using, build it into the way your business runs, and prepare your people to lead it.</p>
+<p>You don't need to be an AI expert to start. Bring us one decision and we will work through it with you.</p>
 <div class="act"><a class="btn" href="/talk-to-us">Talk to us</a><a class="more" href="/what-we-do">See what we do</a></div>
-<p class="hint">Bring one AI decision.</p>
-<p class="cred"><span>Trusted by ambitious companies of every size,</span> including 40+ Fortune&nbsp;500 enterprises.</p></section>
-<div class="art hero" data-motion><Fragment set:html={HERO} /><button class="hold" type="button" aria-pressed="false" aria-label="Pause motion"></button><Legend /></div>
+<p class="cred"><b>Trusted by ambitious companies of every size</b><span>Including 40+ Fortune&nbsp;500 enterprises</span></p></section>
+<div class="shot-hero"><Photo name="hero" eager w={1500} h={849} sizes="(max-width:819px) 100vw, 60vw" alt="Five colleagues stand at a long wall of notes, planning together. One points to an idea." /></div>
 </div>
-<section class="grow"><h2>Start small. Then grow.</h2>
-<div class="art" data-motion><button class="hold" type="button" aria-pressed="false" aria-label="Pause motion"></button>
-<ol class="three">{GROW.map(([k, n, d]) => <li><Fragment set:html={STAGE[k]} /><div><h3>{n}</h3><p>{d}</p></div></li>)}</ol></div>
-<a class="more" href="/how-we-work">See how we work</a></section>
-<section class="band" style="border-top:2px solid var(--ink)"><h2>What we can do for you</h2><div class="offers">{OFFERS.map(([k, n, d]) => <a href={`/what-we-do#${k}`}><img src={IMG[k]} alt="" loading="lazy" width="490" height="500"><h3>{n}</h3><p>{d}</p></a>)}</div></section>
+<section class="band" style="border-top:2px solid var(--ink)"><h2>How AI creates value in a company</h2>
+<p class="lead">Buying an AI tool gives a few people a faster way to do the same work. The larger gain comes when AI becomes part of how the whole company works. That takes four parts, and each one builds on the one before it.</p>
+<ol class="four">{FOUR.map(([k, n, d, fold], i) => <li><Fragment set:html={PARTS[k]} /><h3>{i + 1}. {n}</h3><p>{d}</p>{fold && <Fold fold={fold} />}</li>)}</ol></section>
+<section class="band" style="border-top:2px solid var(--ink)"><h2>What we can do for you</h2>
+<p class="lead">Companies come to us at different points. Some want a partner for the whole change, and others need help with one part of it.</p>
+<div class="offers">{OFFERS.map(o => <a href={`/what-we-do#${o.id}`}><Photo name={o.id} alt="" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" /><h3>{o.name}</h3><p>{o.home}</p></a>)}</div>
+<a class="more" href="/what-we-do">See what each one includes</a></section>
+<section class="band grow" style="border-top:2px solid var(--ink)"><h2>Start small. Then grow.</h2>
+<p class="lead">You don't have to change everything at once. We work in three stages, and you see results before you move to the next one.</p>
+<ol class="three">{STAGES.map(s => <li><Fragment set:html={STAGE[s.id]} /><div><h3>{s.name}</h3><p>{s.home}</p></div></li>)}</ol>
+<Legend /><a class="more" href="/how-we-work">See how each stage works</a></section>
 <section class="proof"><h2>What our clients achieved</h2><div class="cards">{CASES.slice(0, 3).map(c => <CaseCard item={c} link />)}</div><a class="more" href="/case-studies">See other case studies</a></section>
-<section class="end"><h2>Which AI decision is in front of you?</h2><a class="btn" href="/talk-to-us">Talk to us</a><p>We talk through that one decision and what it would take to settle it.</p></section>
-<script is:inline>
-/* The learning dot. It stops when its drawing is off screen, on pause, and never shows under reduced motion. */
-document.querySelectorAll('[data-motion]').forEach(box => {
-  const art = [...box.querySelectorAll('svg[role=img]')], hold = box.querySelector('.hold'); let held = false, seen = true;
-  const set = () => art.forEach(s => held || !seen ? s.pauseAnimations() : s.unpauseAnimations());
-  hold.addEventListener('click', () => { held = !held; hold.setAttribute('aria-pressed', held); set(); });
-  new IntersectionObserver(e => { seen = e[0].isIntersecting; set(); }).observe(box);
-});
-</script>
+<section class="end"><h2>Which AI decision is in front of you?</h2><p class="ask">It might be where to start, which vendor to trust, whether to build or buy, or how to get your people ready. Tell us what it is, and we will talk through what it would take to settle it.</p><a class="btn" href="/talk-to-us">Talk to us</a></section>
 </Base>

@@ -1,22 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
-import { STAGES } from '../data.js';
-import { STILL } from '../terraces.js';
-import Legend from '../components/Legend.astro';
+import Fold from '../components/Fold.astro';
+import { STAGES, LEVELS, FAQ } from '../data.js';
+import { STEPS, WHO } from '../terraces.js';
 ---
-<Base title="How we work" description="Start small, see that it works, then grow. What happens in Crawl, Walk and Run, and what you get from each.">
+<Base title="How we work" description="Start small, see that it works, then grow. What happens in Crawl, Walk and Run, what you get from each, and who decides what AI may do.">
 <style is:global>
-.test{border-top:2px solid var(--ink);padding-top:14px;margin-top:22px;max-width:44ch}.test b{display:block}
-.open{margin-top:22px;max-width:52ch}
-.open summary{display:inline-flex;align-items:center;gap:12px;cursor:pointer;list-style:none;font-weight:800;color:var(--link);background:#e4dfff;padding:12px 18px;transition:color .15s,background-color .15s}
-.open summary::-webkit-details-marker{display:none}
-.open summary::after{content:"+";font-size:24px;line-height:1;width:14px;text-align:center}.open[open] summary::after{content:"\2212"}
-.open summary:hover{background:var(--violet);color:#fff}
-.open li{padding:14px 0;border-bottom:1px solid var(--line)}.open li:last-child{border-bottom:0}
+.test{border-left:6px solid var(--violet);padding:4px 0 4px 18px;margin:0 0 24px;max-width:48ch}.test b{display:block}
+.levels{border-top:2px solid var(--ink);margin-top:clamp(28px,4vw,52px)}
+.levels li{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:6px 28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.levels svg{width:92px;height:80px;display:block}.levels small{display:block;font-size:16px;color:var(--soft)}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px clamp(24px,5vw,90px)}.faq .open:first-child{margin-top:0}
+@media(max-width:900px){.levels li{grid-template-columns:92px minmax(0,1fr)}.levels svg{grid-row:span 3}.faq{grid-template-columns:1fr}}
 </style>
-<section class="top"><h1>How we work</h1><p class="big">You start small, see that it works, and then grow. Crawl and Walk each end with a test before you go further.</p></section>
-<div style="padding:28px var(--pad) 0"><Legend /></div>
-<div class="rows">{STAGES.map(([k, n, d, get, th, t, steps]) => <section class="row" id={k}><div class="art" set:html={STILL[k]} /><div><h2>{n}</h2><p class="big">{d}</p><h3 class="gets">What you get</h3><ul class="get">{get.map(g => <li>{g}</li>)}</ul><details class="open"><summary>What happens in {n}</summary><ul>{steps.map(s => <li>{s}</li>)}</ul></details><p class="test"><b>{th}</b>{t}</p></div></section>)}</div>
-<section class="band" style="border-top:2px solid var(--ink)"><h2>One team, start to finish</h2><p class="big" style="margin-top:20px;max-width:42ch">Our team covers strategy, data science, engineering and architecture. We design it with you, build it, and train your people to run it.</p></section>
+<section class="top"><h1>How we work</h1><p class="big" style="max-width:52ch">You start small, see that it works, and then grow. We work in three stages called Crawl, Walk and Run. Crawl and Walk each end with a simple test, so you only move forward when the last stage has worked.</p><p class="lead2">Every company is different. Some come to us before they have tried anything, and others already have AI running in one department. We start from where you are.</p></section>
+<div class="rows">{STAGES.map(s => <section class="row" id={s.id}><div class="art" set:html={STEPS[s.id]} /><div><h2>{s.name}</h2><p class="big">{s.line}</p><p class="what">{s.text}</p><h3 class="gets">What you get</h3><ul class="get">{s.get.map(g => <li>{g}</li>)}</ul>{s.test && <p class="test"><b>Before you go further</b>{s.test}</p>}{s.folds.map(f => <Fold fold={f} />)}</div></section>)}</div>
+<section class="band" style="border-top:2px solid var(--ink)"><h2>Who decides, people or AI?</h2><p class="lead2">Your people do. For each type of work, you choose how much AI may do. Everything starts with close oversight. AI gets more room when the results earn it, and loses it if quality drops.</p>
+<ul class="levels">{LEVELS.map(([n, how, ex], i) => <li><Fragment set:html={WHO[i]} /><h3>{n}</h3><p>{how}</p><p><small>A typical example</small>{ex}</p></li>)}</ul></section>
+<section class="band" style="border-top:2px solid var(--ink)"><h2>One team, start to finish</h2><p class="lead2">Our team covers strategy, data science, engineering and architecture. The people who help you decide what to build are part of the team that builds it, so nothing gets lost between the plan and the result. We design it with you, build it, and train your people to run it.</p></section>
+<section class="band faq" style="border-top:2px solid var(--ink)"><h2>Questions people ask first</h2><div>{FAQ.map(f => <Fold fold={f} />)}</div></section>
 <section class="end"><h2>See what it has done.</h2><a class="btn" href="/case-studies">See our case studies</a></section>
 </Base>

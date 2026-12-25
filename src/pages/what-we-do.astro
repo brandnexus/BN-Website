@@ -1,9 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import { OFFERS, IMG } from '../data.js';
+import Fold from '../components/Fold.astro';
+import Photo from '../components/Photo.astro';
+import { OFFERS } from '../data.js';
 ---
-<Base title="What we do" description="Four ways to work with Brand Nexus AI: the full journey, building it with your team, training your people, and advising your leaders.">
-<section class="top"><h1>What we do</h1><p class="big">Choose the kind of help you need.</p></section>
-<div class="rows">{OFFERS.map(([k, n, d, what, get]) => <section class="row" id={k}><img class="art" src={IMG[k]} alt="" width="490" height="500" loading="lazy"><div><h2>{n}</h2><p class="big">{d}</p><p class="what">{what}</p><h3 class="gets">What you get</h3><ul class="get">{get.map(g => <li>{g}</li>)}</ul><a class="more" href={`/talk-to-us?help=${encodeURIComponent(n)}`}>Talk to us about this</a></div></section>)}</div>
-<section class="end"><h2>Not sure which one fits?</h2><a class="btn" href="/talk-to-us">Talk to us</a></section>
+<Base title="What we do" description="Strategy, building the AI itself, and preparing the people who will use it. Work with Brand Nexus AI on all of it or on the part you need now.">
+<style is:global>
+.guide{margin:clamp(28px,4vw,52px) var(--pad) 0;border-top:2px solid var(--ink)}
+.guide a{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:4px 24px;padding:18px 14px;margin:0 -14px;border-bottom:1px solid var(--line)}
+.guide a b{color:var(--link)}.guide a:hover{background:#e4dfff}.guide .lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;font-weight:800;padding:14px 0 6px}
+@media(max-width:620px){.guide a{grid-template-columns:1fr}.guide .lab span+span{display:none}}
+</style>
+<section class="top"><h1>What we do</h1><p class="big" style="max-width:52ch">We help companies put AI to work and get lasting value from it. That includes strategy, building the AI itself, and preparing the people who will use it. You can work with us on all of it or on the part you need now.</p></section>
+<div class="guide"><p class="lab"><span>If this sounds like you</span><span>Start here</span></p>{OFFERS.map(o => <a href={`#${o.id}`}><span>{o.sounds}</span><b>{o.name}</b></a>)}</div>
+<div class="rows">{OFFERS.map(o => <section class="row" id={o.id}><div class="art"><Photo name={o.id} alt={o.alt} /></div><div><h2>{o.name}</h2><p class="big">{o.line}</p><p class="what">{o.text}</p><h3 class="gets">What you get</h3><ul class="get">{o.get.map(g => <li>{g}</li>)}</ul>{o.folds.map(f => <Fold fold={f} />)}<a class="btn go" href={`/talk-to-us?help=${encodeURIComponent(o.name)}`}>Talk to us about this</a></div></section>)}</div>
+<section class="end"><h2>Not sure which one fits?</h2><p class="ask">Tell us what you are trying to do, and we will help you work out where to start.</p><a class="btn" href="/talk-to-us">Talk to us</a></section>
 </Base>

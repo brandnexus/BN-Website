@@ -1,5 +1,5 @@
 """Draws the terraces graphic. Run: python3 scripts/terraces.py
-Writes src/terraces.js (labelled drawings, inline) and public/terrace-*.svg (one per offer)."""
+Writes src/terraces.js: the three stages for Home, and drawings made from single pieces."""
 import json
 import math
 ALL={'knowledge','people','agents','value','learn'};LIT=set(ALL)
@@ -48,16 +48,12 @@ def value(starts,j,tip,w):
     x,y=tip;h=w*1.25
     o+=f'<path d="M{x-w/2},{j[1]+.5}V{y+h*1.5}H{x-h}L{x},{y}L{x+h},{y+h*1.5}H{x+w/2}V{j[1]+.5}z"/>'
     return f'<g fill="#f3f2f2" stroke="#f3f2f2" stroke-width="4" stroke-linejoin="round">{o}</g><g fill="{col('value','#c16400','#c6c1c1')}">{o}</g>'
-def learn(d,end,ang,k,slot=None):
+def learn(d,end,ang,k):
     a=math.radians(ang);x,y=end
     q=[(x-11*math.cos(a+s),y-11*math.sin(a+s)) for s in(.5,-.5)]
     c=col('learn','#2e445f','#bab6b6')
     o=(f'<path id="lp{k}" d="{d}" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round"/><path d="M{q[0][0]:.1f},{q[0][1]:.1f}L{x},{y}L{q[1][0]:.1f},{q[1][1]:.1f}" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
-    if slot is None: return o
-    i,n=slot;t=[i/n,(i+.06)/n,(i+.74)/n,(i+.8)/n]   # one dot at a time: each drawing gets its own turn
-    kt=lambda l:';'.join(f'{v:.4f}' for v in l)
-    return o+(f'<circle class="flow" r="7" fill="#2e445f" stroke="#f3f2f2" stroke-width="2" opacity="0"><animateMotion dur="{7*n}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="{kt([0,t[0],t[3],1])}"><mpath href="#lp{k}"/></animateMotion>'
-     f'<animate attributeName="opacity" dur="{7*n}s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="{kt([0,t[0],t[1],t[2],t[3],1])}"/></circle>')
+    return o
 pl,pr,pt=P(-D,0,H),P(0,-D,H),P(-D,-D,H2)
 def down_l(): return stairs('x',0,-D+A,-W-2,H,0,8)
 def down_r(): return stairs('y',0,-D+A,-W-2,H,0,8)
@@ -66,18 +62,32 @@ def up_r(): return stairs('x',-D,-A,-D+A,H,H2,4)
 def pair(p,m=1): return person(p[0]-28*m,p[1]+3)+cube(p[0]+12*m,p[1]+27)
 def svg(k,vb,alt,body): return f'<svg viewBox="{vb}" role="img" aria-label="{alt}">{body}</svg>'
 def label(x,y,t): return f'<text x="{x}" y="{y}" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-.3" fill="#201e1d">{t}</text>' if t else ''
-def crawl(k,slot=None,t='Value created'): return svg(k,'-222 -290 490 342','One terrace where a person and an AI agent work side by side, standing on shared knowledge. Value rises from the terrace, and what is learned goes back into the knowledge.',
- disc([54])+platform(-D,0,H)+down_l()+pair(pl)+value([(pl[0]+28,pl[1]-8)],(-22,-205),(-22,-252),9)+learn('M-4,-222C60,-222 118,-160 118,-90C118,-45 100,-18 76,-4',(76,-4),148,k,slot)+label(-22,-264,t))
-def walk(k,slot=None,t='Value scales'): return svg(k,'-222 -400 490 474','Two terraces, each with a person and an AI agent, on a wider base of shared knowledge. Value from both joins and rises, and learning returns to the base.',
- disc([74,56])+platform(-D,-D,H2)+up_l()+platform(-D,0,H)+down_l()+pair(pt)+pair(pl)+value([(pl[0]+32,pl[1]-6),(pt[0]+30,pt[1]-8)],(98,-305),(98,-362),12)+learn('M120,-325C190,-300 214,-220 206,-140C200,-75 165,-20 103,4',(103,4),158,k,slot)+label(98,-374,t))
-def run(k,slot=None,t='Value compounds'): return svg(k,'-222 -428 490 528' if t else '-222 -400 490 500','Three connected terraces, each with a person and an AI agent, on the widest base of shared knowledge. Value from all three joins into one large arrow, and learning returns to the base.',
- disc([98,78,58])+platform(-D,-D,H2)+up_l()+up_r()+platform(-D,0,H)+platform(0,-D,H)+down_l()+down_r()+pair(pt)+pair(pl)+pair(pr,-1)+value([(pl[0]+32,pl[1]-6),(pr[0]-2,pr[1]-14),(pt[0]+30,pt[1]-8)],(98,-318),(98,-390),17)+learn('M126,-348C214,-326 262,-250 258,-160C254,-80 208,-14 134,10',(134,10),160,k,slot)+label(98,-402,t))
+def crawl(k,t='Value created'): return svg(k,'-222 -290 490 342','One terrace where a person and an AI agent work side by side, standing on shared knowledge. Value rises from the terrace, and what is learned goes back into the knowledge.',
+ disc([54])+platform(-D,0,H)+down_l()+pair(pl)+value([(pl[0]+28,pl[1]-8)],(-22,-205),(-22,-252),9)+learn('M-4,-222C60,-222 118,-160 118,-90C118,-45 100,-18 76,-4',(76,-4),148,k)+label(-22,-264,t))
+def walk(k,t='Value scales'): return svg(k,'-222 -400 490 474','Two terraces, each with a person and an AI agent, on a wider base of shared knowledge. Value from both joins and rises, and learning returns to the base.',
+ disc([74,56])+platform(-D,-D,H2)+up_l()+platform(-D,0,H)+down_l()+pair(pt)+pair(pl)+value([(pl[0]+32,pl[1]-6),(pt[0]+30,pt[1]-8)],(98,-305),(98,-362),12)+learn('M120,-325C190,-300 214,-220 206,-140C200,-75 165,-20 103,4',(103,4),158,k)+label(98,-374,t))
+def run(k,t='Value compounds'): return svg(k,'-222 -428 490 528' if t else '-222 -400 490 500','Three connected terraces, each with a person and an AI agent, on the widest base of shared knowledge. Value from all three joins into one large arrow, and learning returns to the base.',
+ disc([98,78,58])+platform(-D,-D,H2)+up_l()+up_r()+platform(-D,0,H)+platform(0,-D,H)+down_l()+down_r()+pair(pt)+pair(pl)+pair(pr,-1)+value([(pl[0]+32,pl[1]-6),(pr[0]-2,pr[1]-14),(pt[0]+30,pt[1]-8)],(98,-318),(98,-390),17)+learn('M126,-348C214,-326 262,-250 258,-160C254,-80 208,-14 134,10',(134,10),160,k)+label(98,-402,t))
 def key(b,vb): return f'<svg viewBox="{vb}" aria-hidden="true">{b}</svg>'
 KEY=[(key(disc([22]),'-30 -20 60 48'),'Shared knowledge'),(key(person(0,0),'-20 -70 40 78'),'Your people'),(key(cube(0,0),'-18 -34 36 38'),'AI agents'),
  (key('<path d="M-26,0H24M14,-9L25,0L14,9" fill="none" stroke="#2e445f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>','-30 -14 60 28'),'What you learn goes back in')]
-HERO=run('h',(0,1),'Value grows')
-STAGE=dict(crawl=crawl('c',(0,3)),walk=walk('w',(1,3)),run=run('r',(2,3)))
-STILL=dict(crawl=crawl('c'),walk=walk('w'),run=run('r'))
-open('src/terraces.js','w').write('// Made by scripts/terraces.py. Change the drawing there.\n'+''.join(f'export const {n} = {json.dumps(v)};\n' for n,v in(('HERO',HERO),('STAGE',STAGE),('STILL',STILL),('KEY',KEY))))
-for name,lit in(('full',ALL),('build',{'knowledge','people','agents'}),('train',{'people','agents'}),('advise',{'people','value'})):
-    LIT.clear();LIT.update(lit);open(f'public/terrace-{name}.svg','w').write(run('x',None,'').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ',1))
+STAGE=dict(crawl=crawl('c'),walk=walk('w'),run=run('r'))
+# ---- drawings built from single pieces: circles are knowledge, figures are people, cubes are agents
+def art(b,vb='-90 -78 180 140'): return f'<svg viewBox="{vb}" aria-hidden="true">{b}</svg>'
+def pile(x,y,s):
+    b=s*.5;a=s*C
+    return ''.join(cube(x+dx,y+dy,s) for dx,dy in((0,-2*b),(-a,-b),(a,-b),(0,0),(0,-1.5*s)))
+def up(x,h,w): return f'<ellipse cx="{x}" cy="52" rx="{w*1.3:.1f}" ry="{w*.42:.1f}" fill="#d7d3d3"/><path fill="#c16400" d="M{x-w/2},52V{52-h+w*1.5:.1f}H{x-w*1.2:.1f}L{x},{52-h}L{x+w*1.2:.1f},{52-h+w*1.5:.1f}H{x+w/2}V52z"/>'
+def line(p): return f'<polyline points="{pts(p)}" fill="none" stroke="#2e445f" stroke-width="2.5" stroke-linejoin="round"/>'
+def big(b,k,x=0,y=0): return f'<g transform="translate({x} {y}) scale({k})">{b}</g>'
+PARTS=dict(knowledge=art(big(disc([66,48,30]),1,0,-16)),
+ people=art(big(person(-27,-6)+person(27,-6)+person(0,8),1.35,0,38)),
+ agents=art(pile(0,50,29)),
+ value=art(''.join(up(x,h,w) for x,h,w in((-50,44,11),(-6,82,16),(48,124,22)))))
+W='-150 -112 300 200'
+STEPS=dict(crawl=art(disc([84])+person(-24,4)+cube(26,14,17),W),
+ walk=art(box(-78,78,-78,78,-9,0)+person(-72,6)+person(74,2)+pile(0,46,21),W),
+ run=art('<g transform="translate(0 -12)">'+disc([112,96])+line([(-78,4),(0,-36),(78,4),(0,44),(-78,4)])+line([(-78,4),(78,4)])+line([(0,-36),(0,44)])+cube(0,-28,14)+person(-78,6)+person(78,6)+cube(0,12,14)+cube(0,52,14)+'</g>',W))
+V='-46 -70 92 80'
+WHO=[art(person(0,0),V),art(person(-12,0)+cube(17,2,9),V),art(cube(-16,3,15)+person(18,0),V),art(cube(0,3,16),V)]
+open('src/terraces.js','w').write('// Made by scripts/terraces.py. Change the drawings there.\n'+''.join(f'export const {n} = {json.dumps(v)};\n' for n,v in(('STAGE',STAGE),('KEY',KEY),('PARTS',PARTS),('STEPS',STEPS),('WHO',WHO))))

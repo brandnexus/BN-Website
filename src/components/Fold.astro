@@ -1,0 +1,5 @@
+---
+const { fold } = Astro.props;
+const { t, p = [], ul, ol, after = [] } = fold;
+---
+<details class="open"><summary>{t}</summary><div>{p.map(x => <p>{x}</p>)}{ul && <ul>{ul.map(x => <li set:html={x} />)}</ul>}{ol && <ol>{ol.map(x => <li set:html={x} />)}</ol>}{after.map(x => <p>{x}</p>)}</div></details>

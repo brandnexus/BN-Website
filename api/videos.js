@@ -26,6 +26,9 @@ async function get(path, key) {
   return r.json();
 }
 
+// The first full sentences of the description, up to about 200 characters.
+const intro = d => { const first = (d || '').split('\n').map(l => l.trim()).find(l => l && !/https?:|^#/.test(l)) || ''; let out = ''; for (const s of first.match(/[^.!?]+[.!?]+/g) || []) { if ((out + s).length > 200) break; out += s; } return out.trim(); };
+
 export default async function handler(req, res) {
   const key = process.env.YOUTUBE_API_KEY;
   try {
@@ -43,6 +46,7 @@ export default async function handler(req, res) {
       t: s.title,
       url: 'https://www.youtube.com/watch?v=' + s.resourceId.videoId,
       date: s.publishedAt,
+      about: intro(s.description),
       len: clock(seconds(meta[s.resourceId.videoId].contentDetails.duration)),
       in: TOPICS.filter(([, re]) => re.test(s.title + ' ' + (s.description || ''))).map(([n]) => n)
     })).sort((a, b) => b.date.localeCompare(a.date));

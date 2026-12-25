@@ -1,6 +1,6 @@
 ---
 const { item, link = false } = Astro.props;
-const [id, number, measure, who, story] = item;
+const [id, number, measure, who, story, full] = item;
 const Tag = link ? 'a' : 'article';
 ---
 <Tag class="card" id={link ? undefined : id} href={link ? `/case-studies#${id}` : undefined}>
@@ -8,13 +8,16 @@ const Tag = link ? 'a' : 'article';
 <strong>{number}</strong>
 <h3>{measure}</h3>
 <p class="story">{story}</p>
+{!link && full && <button class="more read" type="button" data-story={`story-${id}`}>Read the full story</button>}
 </Tag>
+{!link && full && <dialog class="side" id={`story-${id}`} aria-labelledby={`t-${id}`}><div class="bar"><p>{who}</p><button type="button" class="x" aria-label="Close story">&times;</button></div><strong>{number}</strong><h2 id={`t-${id}`}>{measure}</h2><h3>The situation</h3><p>{full[0]}</p><h3>What we did</h3><p>{full[1]}</p><h3>The result</h3><p>{full[2]}</p><a class="btn" href="/talk-to-us">Talk to us</a></dialog>}
 <style is:global>
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(16px,1.8vw,28px)}
 .card{display:flex;flex-direction:column;background:#fff;color:var(--ink);border:2px solid var(--ink);padding:clamp(22px,2vw,32px);scroll-margin-top:calc(var(--top) + 20px)}
 .card .who{font-weight:700;font-size:16px;color:var(--soft)}
 .card strong{display:block;font-size:clamp(60px,6.2vw,104px);font-weight:900;letter-spacing:-.055em;line-height:.9;margin:clamp(20px,2.4vw,38px) 0 12px -.03em}
 .card .story{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:17px}
+.card .read{margin-top:auto;align-self:flex-start;border:0;font:800 17px var(--font);cursor:pointer}.card .story:has(+.read){margin-bottom:20px}
 .card:target{border-color:var(--violet);box-shadow:inset 0 0 0 4px var(--violet)}
 a.card:hover{background:#e4dfff}
 @media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -6,6 +6,7 @@ import { OFFERS } from '../data.js';
 <script slot="head" is:inline>window.tsFailed = false; window.tsError = () => { window.tsFailed = true; return true; }; window.tsOk = () => { window.tsFailed = false; const m = document.getElementById('msg'); if (m) m.textContent = ''; };</script>
 <script slot="head" is:inline onerror="tsError()" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style is:global>
+.talk h2{font-size:24px;letter-spacing:-.02em;margin:36px 0 6px}.next{counter-reset:n}.next li{counter-increment:n;padding:9px 0 9px 32px;position:relative}.next li::before{content:counter(n);position:absolute;left:0;font-weight:900;color:var(--link)}
 .talk{padding:clamp(36px,5vw,80px) var(--pad) var(--gap);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(24px,6vw,100px)}
 .talk form{display:grid;gap:20px;max-width:560px}.talk label{font-weight:800;display:grid;gap:6px}.talk label small{font-weight:500;font-size:16px;color:var(--soft)}
 .talk input,.talk textarea,.talk select{font:inherit;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:12px 14px;border-radius:0;width:100%}
@@ -14,12 +15,14 @@ import { OFFERS } from '../data.js';
 .msg{font-weight:700;min-height:1.45em}.msg.bad{color:#b3261e}
 @media(max-width:760px){.talk{grid-template-columns:1fr}}
 </style>
-<section class="talk"><div><h1>Talk to us</h1><p class="big" style="margin-top:20px">Bring one AI decision. We talk through it and what it would take to settle it.</p></div>
+<section class="talk"><div><h1>Talk to us</h1><p class="big" style="margin-top:20px">Bring one AI decision. We will talk through it and what it would take to settle it. You don't need a plan or a budget to start the conversation, and it's fine if the question isn't clear yet.</p>
+<h2>Not sure what to write?</h2><p>These are the kinds of things people ask about:</p><ul class="get"><li>We want to use AI, but we don't know where to start.</li><li>We tried a few tools and nothing changed.</li><li>We have an idea and want to know if it is worth building.</li><li>Our leaders need to agree on a direction.</li><li>Our people need training.</li></ul>
+<h2>What happens next</h2><ol class="next"><li>We read your message.</li><li>We reply by email, usually with a question or two.</li><li>If it makes sense for both of us, we set up a time to talk.</li></ol></div>
 <div><form id="form" novalidate>
 <label for="f-msg">What are you deciding?<textarea id="f-msg" name="goal" rows="4" required maxlength="4000"></textarea></label>
 <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required maxlength="120"></label>
 <label for="f-mail">Work email<input id="f-mail" name="email" type="email" autocomplete="email" required maxlength="200"></label>
-<label for="f-why"><span>What kind of help? <small>Optional</small></span><select id="f-why" name="help"><option>Not sure yet</option>{OFFERS.map(o => <option>{o[1]}</option>)}</select></label>
+<label for="f-why"><span>What kind of help? <small>Optional</small></span><select id="f-why" name="help"><option>Not sure yet</option>{OFFERS.map(o => <option>{o.name}</option>)}</select></label>
 <div class="hp" aria-hidden="true"><label for="f-hp">Leave this blank</label><input id="f-hp" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAEkY2tqkmHkTm2x_" data-theme="light" data-size="flexible" data-callback="tsOk" data-error-callback="tsError"></div>
 <button class="btn" id="send">Send message</button>
