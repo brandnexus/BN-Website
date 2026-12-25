@@ -7,9 +7,9 @@ import Photo from '../components/Photo.astro';
 import { FOUR, OFFERS, STAGES, CASES } from '../data.js';
 import { STAGE, PARTS } from '../terraces.js';
 const HERO = [
-  ['retail', 780, '50% 92%', 'In a running store, a store manager crouches to check the fit of a new shoe while he listens to the customer.'],
-  ['insurance', 855, '45% 70%', 'An insurance specialist leans in to a live video call, looking closely at a customer\'s damaged car.'],
-  ['agency', 870, '100% 80%', 'Two people at an advertising agency look closely at a yellow raincoat, with the finished ad on the wall behind them.'],
+  ['retail', 780, '50% 92%', 'Retail', 'AI narrows the choices. Your people find the right fit.', 'In a running store, a store manager crouches to check the fit of a new shoe while he listens to the customer.'],
+  ['insurance', 855, '45% 40%', 'Insurance', 'AI prepares the claim. Your people decide what\'s fair.', 'An insurance specialist leans in to a live video call, looking closely at a customer\'s damaged car.'],
+  ['agency', 870, '100% 80%', 'Advertising', 'AI drafts the ads. Your people choose the one that works.', 'Two people at an advertising agency look closely at a yellow raincoat, with the finished ad on the wall behind them.'],
 ];
 ---
 <Base title="Home" description="Brand Nexus AI is an AI transformation consultancy. We help you decide where AI is worth using, build it into the way your business runs, and prepare your people to lead it.">
@@ -21,10 +21,13 @@ const HERO = [
 .first .big{font-size:clamp(18px,1.45vw,22px);margin:20px 0 0;max-width:42ch}.first .big+p{margin-top:12px;max-width:52ch;font-size:17px}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px}
 .cred{margin-top:clamp(22px,3.4vh,40px)}.cred b{display:block;font-weight:800;font-size:clamp(20px,1.7vw,25px);letter-spacing:-.015em;line-height:1.2}.cred span{display:block;font-size:17px;margin-top:3px}
-.shot-hero{position:relative;isolation:isolate}
+.shot-hero{display:flex;flex-direction:column}.pics{position:relative;flex:1;isolation:isolate}
 .shot-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transition:opacity 0s 1.2s,visibility 0s 1.2s}
 .shot-hero img.on{opacity:1;visibility:visible;z-index:1;transition:opacity 1.2s}
-.turn{position:absolute;z-index:2;right:0;bottom:0;display:flex;background:var(--ground)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 10px 14px 24px}
+.says{display:grid}.says p{grid-area:1/1;opacity:0;visibility:hidden;font-weight:800;font-size:clamp(18px,1.5vw,23px);line-height:1.25;letter-spacing:-.01em}.says p.on{opacity:1;visibility:visible;transition:opacity .5s}
+.says span{display:block;font-weight:500;font-size:16px;letter-spacing:0;color:var(--soft);margin-bottom:3px}
+.turn{display:flex;flex:none}
 .turn button{width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .turn i{width:12px;height:12px;border:2px solid var(--ink)}.turn [aria-current=true] i{background:var(--ink)}.turn button:hover i{border-color:var(--violet)}.turn [aria-current=true]:hover i{background:var(--violet)}
 .turn svg{width:16px;height:16px;fill:currentColor}.turn .play,.turn .paused .stop{display:none}.turn .paused .play{display:block}.turn .hold:hover{color:var(--violet)}
@@ -42,10 +45,10 @@ const HERO = [
 .proof{background:var(--violet);color:#fff;padding:var(--gap) var(--pad)}
 .proof .cards{margin:clamp(28px,4vw,56px) 0 28px}.proof .card{border-color:#fff}.proof .more{background:#fff}.proof .more:hover{background:var(--ink)}
 .end .ask{max-width:54ch;font-size:clamp(18px,1.4vw,21px);margin-top:22px}
-@media(min-width:820px) and (max-width:1200px){.turn button{width:34px}}
+@media(max-width:1200px){.turn button{width:34px}}
 @media(max-width:1100px){.four,.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.three{grid-template-columns:1fr;gap:44px}.three li{grid-template:auto/minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}}
-@media(max-width:819px){.hero{display:block;min-height:0}.first{padding:28px var(--pad) 30px}.kind{margin-bottom:10px;font-size:16px}.shot-hero{aspect-ratio:4/3;margin-bottom:44px}.turn{top:100%;bottom:auto}}
+@media(max-width:819px){.hero{display:block;min-height:0}.first{padding:28px var(--pad) 30px}.kind{margin-bottom:10px;font-size:16px}.pics{flex:none;aspect-ratio:4/3}.bar{display:block;padding:16px var(--pad) 10px}.turn{margin:6px 0 0 -14px}.turn button{width:44px}}
 @media(max-width:640px){.three li{display:block}.four,.offers{grid-template-columns:1fr;gap:44px}.four li>svg{max-width:200px}}
 </style>
 <div class="hero">
@@ -56,9 +59,10 @@ const HERO = [
 <div class="act"><a class="btn" href="/talk-to-us">Talk to us</a><a class="more" href="/what-we-do">See what we do</a></div>
 <p class="cred"><b>Trusted by ambitious companies of every size</b><span>Including 40+ Fortune&nbsp;500 enterprises</span></p></section>
 <div class="shot-hero" role="group" aria-roledescription="carousel" aria-label="Photographs of people at work">
-{HERO.map(([n, w, pos, alt], i) => <picture><source media="(max-width:819px)" srcset={`/photos/hero-${n}-phone.webp`} /><img class:list={['photo', { on: !i }]} src={`/photos/hero-${n}.webp`} width={w} height="896" alt={alt} style={`object-position:${pos}`} fetchpriority={i ? 'low' : 'high'} /></picture>)}
+<div class="pics">{HERO.map(([n, w, pos, , , alt], i) => <picture><source media="(max-width:819px)" srcset={`/photos/hero-${n}-phone.webp`} /><img class:list={['photo', { on: !i }]} src={`/photos/hero-${n}.webp`} width={w} height="896" alt={alt} style={`object-position:${pos}`} fetchpriority={i ? 'low' : 'high'} /></picture>)}</div>
+<div class="bar"><div class="says">{HERO.map(([, , , label, says], i) => <p class:list={{ on: !i }}><span>{label}</span>{says.split('. ')[0]}.<br />{says.split('. ')[1]}</p>)}</div>
 <div class="turn"><button class="hold" type="button" aria-label="Pause the photographs"><svg class="stop" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg></button>
-{HERO.map((_, i) => <button class="dot" type="button" aria-label={`Show photograph ${i + 1} of ${HERO.length}`} aria-current={i ? 'false' : 'true'}><i></i></button>)}</div></div>
+{HERO.map((_, i) => <button class="dot" type="button" aria-label={`Show photograph ${i + 1} of ${HERO.length}`} aria-current={i ? 'false' : 'true'}><i></i></button>)}</div></div></div>
 </div>
 <section class="band" style="border-top:2px solid var(--ink)"><h2>How AI creates value in a company</h2>
 <p class="lead">Buying an AI tool gives a few people a faster way to do the same work. The larger gain comes when AI becomes part of how the whole company works. That takes four parts, and each one builds on the one before it.</p>
@@ -74,9 +78,9 @@ const HERO = [
 <section class="proof"><h2>What our clients achieved</h2><div class="cards">{CASES.slice(0, 3).map(c => <CaseCard item={c} link />)}</div><a class="more" href="/case-studies">See other case studies</a></section>
 <section class="end"><h2>Which AI decision is in front of you?</h2><p class="ask">It might be where to start, which vendor to trust, whether to build or buy, or how to get your people ready. Tell us what it is, and we will talk through what it would take to settle it.</p><a class="btn" href="/talk-to-us">Talk to us</a></section>
 <script>
-const box = document.querySelector('.shot-hero')!, shots = [...box.querySelectorAll('img')], dots = [...box.querySelectorAll('.dot')], hold = box.querySelector('.hold')!;
+const box = document.querySelector('.shot-hero')!, shots = [...box.querySelectorAll('img')], dots = [...box.querySelectorAll('.dot')], says = [...box.querySelectorAll('.says p')], hold = box.querySelector('.hold')!;
 let at = 0, timer = 0;
-const show = (n: number) => { at = n; shots.forEach((s, i) => s.classList.toggle('on', i === n)); dots.forEach((d, i) => d.setAttribute('aria-current', String(i === n))); };
+const show = (n: number) => { at = n; [shots, says].forEach(l => l.forEach((s, i) => s.classList.toggle('on', i === n))); dots.forEach((d, i) => d.setAttribute('aria-current', String(i === n))); };
 const run = (on: boolean) => { clearInterval(timer); timer = on ? window.setInterval(() => { const n = (at + 1) % shots.length; if (!document.hidden && shots[n].complete) show(n); }, 7000) : 0; hold.classList.toggle('paused', !on); hold.setAttribute('aria-label', on ? 'Pause the photographs' : 'Play the photographs'); };
 hold.addEventListener('click', () => run(!timer));
 dots.forEach((d, i) => d.addEventListener('click', () => { run(false); show(i); }));
